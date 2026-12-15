@@ -22,7 +22,10 @@ function review(record,observed){
     need(same(s,o.current),"changed subject or dependency");
     need(record.visibility==="withheld"&&o.visibility==="withheld","blindness unestablished");
     need(Array.isArray(record.verdicts)&&record.verdicts.length===2&&Array.isArray(o.receipts)&&o.receipts.length===2,"two receipts required");
-    const [a,b]=record.verdicts,[x,y]=o.receipts;
+    const byRole=(xs,role)=>xs.find(v=>v.role===role);
+    const [a,b]=["producer","reviewer"].map(role=>byRole(record.verdicts,role));
+    const [x,y]=["producer","reviewer"].map(role=>byRole(o.receipts,role));
+    need(a&&b&&x&&y,"missing or repeated role");
     need(textId(x.actor)&&textId(y.actor)&&x.actor!==y.actor,"actors not distinct");
     need(textId(x.channel)&&textId(y.channel)&&x.channel!==y.channel,"independent actor channels unestablished");
     need(textId(x.id)&&textId(y.id)&&x.id!==y.id,"reused receipt");
@@ -42,16 +45,39 @@ function review(record,observed){
 
 function liveness(events,receipts,asOf){
   const now=time(asOf);need(Array.isArray(events)&&Array.isArray(receipts),"invalid inventory");
-  for(const list of [events,receipts])need(list.every(x=>textId(x.id))&&unique(list.map(x=>x.id)),"duplicate/missing identity");
-  const states=events.map(e=>{
+  need(events.every(e=>object(e)&&textId(e.id))&&unique(events.map(e=>e.id)),"duplicate/missing event");
+  const counts=new Map(), index=new Map(), issues=[];
+  for(const e of events){
     need(textId(e.actor)&&sha(e.revision),"unbound event");
-    const issued=time(e.issued_at),deadline=time(e.deadline);need(issued<=deadline&&issued<=now,"invalid event window");
-    const matches=receipts.filter(h=>h.event_id===e.id&&h.revision===e.revision&&h.actor===e.actor&&time(h.recorded_at)>=issued&&time(h.recorded_at)<=now);
+    const issued=time(e.issued_at), deadline=time(e.deadline);
+    need(issued<=deadline&&issued<=now,"invalid event window");
+    index.set(e.id,{event:e,issued,deadline,matches:[],invalid:0});
+  }
+  for(const h of receipts)if(object(h)&&textId(h.id))counts.set(h.id,(counts.get(h.id)||0)+1);
+  receipts.forEach((h,i)=>{
+    const issue=reason=>issues.push({index:i,reason});
+    if(!object(h)){issue("MALFORMED");return}
+    const item=index.get(h.event_id);
+    const event=item?.event;
+    const invalid=reason=>{issue(reason);if(item)item.invalid++};
+    if(!item)issue("UNKNOWN_EVENT");
+    if(!textId(h.id)||counts.get(h.id)!==1)return invalid("INVALID_OR_DUPLICATE_ID");
+    if(!["completed","blocked","abstained"].includes(h.disposition)||!textId(h.evidence))return invalid("INVALID_DISPOSITION_OR_EVIDENCE");
+    let at;
+    try{at=time(h.recorded_at)}catch{return invalid("INVALID_TIME")}
+    if(!item)return;
+    if(h.revision!==event.revision||h.actor!==event.actor)return issue("UNMATCHED_SUBJECT");
+    if(at<item.issued||at>now)return issue("OUTSIDE_WINDOW");
+    item.matches.push(h);
+  });
+  const states=events.map(e=>{
+    const {matches,deadline,invalid}=index.get(e.id);
+    if(invalid)return {id:e.id,state:"INVALID_RECEIPT",receipt:null};
     if(matches.length!==1)return {id:e.id,state:matches.length>1?"AMBIGUOUS":now>=deadline?"OVERDUE":"PENDING",receipt:null};
-    const h=matches[0];need(["completed","blocked","abstained"].includes(h.disposition)&&textId(h.evidence),"invalid disposition");
+    const h=matches[0];
     return {id:e.id,state:h.disposition==="completed"?"RECEIPTED_COMPLETION_CLAIM":"RECEIPTED_NONCOMPLETION",receipt:h.id,late:time(h.recorded_at)>deadline};
   });
-  return {states,inventory_count:events.length,unresolved:states.filter(s=>["PENDING","OVERDUE","AMBIGUOUS"].includes(s.state)).length,completion_verified:false};
+  return {states,issues,inventory_count:events.length,unresolved:states.filter(s=>s.receipt===null).length,completion_verified:false};
 }
 
 function calibration(rows){
@@ -67,6 +93,7 @@ function calibration(rows){
       need(p.decision===null||typeof p.decision==="boolean","invalid decision");
       need(p.decision===null?p.probability===null:typeof p.probability==="number"&&Number.isFinite(p.probability)&&p.probability>=0&&p.probability<=1,"invalid probability");
       if(p.decision===null)abstentions++;
+      else need(p.decision===(p.probability>=0.5),"decision contradicts probability");
     }
     const agree=a.decision!==null&&a.decision===b.decision;if(agree)agreements++;
     if(r.settlement===null){pending++;continue}
@@ -76,7 +103,7 @@ function calibration(rows){
     if(agree){settledAgreements++;if(a.decision!==s.outcome)sharedErrors++}
     for(const p of [a,b])if(p.decision!==null){observations++;correct+=Number(p.decision===s.outcome);brier+=(p.probability-Number(s.outcome))**2}
   }
-  return {items:rows.length,settled,pending,agreements,settled_agreements:settledAgreements,shared_errors:sharedErrors,abstentions,observations,accuracy:observations?correct/observations:null,brier:observations?brier/observations:null,realized_avoided_loss:null,authority_verified:false};
+  return {items:rows.length,settled,pending,pending_agreements:agreements-settledAgreements,settled_agreements:settledAgreements,shared_errors:sharedErrors,abstentions,observations,accuracy:observations?correct/observations:null,brier:observations?brier/observations:null,realized_avoided_loss:null,authority_verified:false};
 }
 
 function reconcile(opening,events,closing){
@@ -84,8 +111,10 @@ function reconcile(opening,events,closing){
   const totals={earned:0,penalty:0,repricing:0,correction:0,reversal:0,unknown:0},byId=new Map(),reversed=new Set();
   for(const e of events){
     need(textId(e.id)&&!byId.has(e.id)&&Number.isSafeInteger(e.amount)&&textId(e.source),"invalid/duplicate event");
-    need(Object.hasOwn(totals,e.kind),"unclassified kind");
-    if(e.kind==="reversal"){const p=byId.get(e.reverses);need(p&&!reversed.has(e.reverses)&&p.kind!=="reversal"&&e.amount===-p.amount,"unpaired/repeated reversal");reversed.add(e.reverses)}
+    need(typeof e.kind==="string"&&Object.hasOwn(totals,e.kind),"unclassified kind");
+    if(e.kind==="earned")need(e.amount>=0,"negative earned");
+    if(e.kind==="penalty")need(e.amount<=0,"positive penalty");
+    if(e.kind==="reversal"){const p=byId.get(e.reverses);need(p&&!reversed.has(e.reverses)&&p.kind!=="unknown"&&p.kind!=="reversal"&&e.amount===-p.amount,"unpaired/repeated reversal");reversed.add(e.reverses)}
     totals[e.kind]+=e.amount;need(Number.isSafeInteger(totals[e.kind]),"overflow");byId.set(e.id,e);
   }
   let net=opening;for(const v of Object.values(totals)){net+=v;need(Number.isSafeInteger(net),"overflow")}

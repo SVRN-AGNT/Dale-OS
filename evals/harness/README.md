@@ -54,13 +54,29 @@ place, and measure correctness and cost. A new rule needs a verified mechanism,
 narrow regression, legitimate-work counterexamples, independent review and
 a demonstrated consumer.
 
-The 37 synthetic assertions ran on the authored functions before commit and
-again on the exact fetched implementation and test blobs in a JavaScript
-isolate (module import/export replaced by in-isolate linkage). The actual
-Node entrypoint, full repository verification, CI reachability and independent
-review remain pending. Canonical verify invocation is proposed, not evidence
-of a real CI run. No production action boundary, permission, financial writer,
-model pin or credential changes. The existing receipt/v1 checker remains
-unchanged; free-text verification cannot prove issue-specific resolution.
-A versioned authenticated receipt format would require a separate reviewed
-design, not a silent schema change.
+## Reading the experiments
+
+- Both verdicts and receipts carry a role, either `producer` or `reviewer`.
+  Array order is immaterial. The producer locks by the seal time and the
+  reviewer locks strictly after sealing and before reveal.
+- Liveness requires a valid event inventory. Receipt issues identify the
+  zero-based input index and reason. A malformed receipt tied to a known
+  event leaves that event unresolved. Wrong actors, revisions and timestamps
+  outside the window cannot satisfy an event. Inspect issues even when
+  unresolved is zero. A blocked or abstained reply resolves the question
+  of whether a worker answered, while leaving the work incomplete.
+- Probability means P(outcome is true). A value at or above 0.5 maps to true.
+  Abstentions have null decision and probability. Pending and settled
+  agreements have separate counts. Only settled non-abstentions contribute
+  to accuracy and Brier score.
+- Earned amounts are nonnegative and penalties nonpositive. Correct invalid
+  classifications at the source before reversing an unknown event. Reversals
+  reference a prior classified, unreversed original and offset it exactly.
+- Deduplication compares a proposition and sorted prerequisites only among
+  eligible candidates. Waiting, pruned and parked entries retain their reason
+  and cannot suppress a later relevant candidate. Repeated inactive entries
+  are outside this experiment.
+
+The test command above reports the current assertion count. Repository
+checks and independent review apply to the specific revision they covered.
+No production permissions or receipt/v1 schema changes are included.
