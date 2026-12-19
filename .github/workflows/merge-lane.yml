@@ -31,7 +31,6 @@ jobs:
       statuses: read
     uses: ./.github/workflows/ci-merge-lane.yml
     with:
-      ref: ${{ github.sha }}
       held_paths: '^(\.github/workflows/|ci/)'
       required_workflows: .github/workflows/validate.yml
     secrets:

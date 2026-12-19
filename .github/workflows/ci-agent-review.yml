@@ -20,14 +20,14 @@
 #       permissions: { contents: read, pull-requests: write, checks: write, actions: read }
 #       uses: SVRN-AGNT/Dale-OS/.github/workflows/ci-agent-review.yml@<sha>
 #       with:
-#         ref: <sha>
 #         pr: ${{ github.event.pull_request.number || inputs.pr }}
 #       secrets:
 #         claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
 #
 # WHY A PR CANNOT JUDGE ITSELF. `pull_request_target` runs the caller from the
-# merged base, and this workflow checks out only the base branch and a pinned
-# Dale-OS sha. The PR is fetched as git OBJECTS and read with read-only tools;
+# merged base, and this workflow checks out only the base branch and its own
+# commit (`job.workflow_sha`, the exact sha the caller's `uses:` resolved to;
+# never an input ref, which a privileged trigger could point at untrusted code). The PR is fetched as git OBJECTS and read with read-only tools;
 # nothing from the PR is checked out, installed or executed, and PR comments
 # are never read. Only same-repository PRs by an allowlisted author reach the
 # model, so a stranger's PR on a public repository never spends the
@@ -40,9 +40,10 @@ on:
   workflow_call:
     inputs:
       ref:
-        description: Dale-OS ref to take the reviewer from; pin it to the same sha as `uses:`
+        description: "Deprecated: ignored for checkout (shared code comes from job.workflow_sha, the exact commit uses: resolved to). Kept optional so existing callers still run; if set it must equal that sha."
         type: string
-        required: true
+        required: false
+        default: ''
       pr:
         description: The PR number to review
         type: string
@@ -101,11 +102,33 @@ jobs:
           path: caller
           fetch-depth: 0
           persist-credentials: false
+      - name: Pin the shared code to this workflow's own commit
+        env:
+          WORKFLOW_REPOSITORY: ${{ job.workflow_repository }}
+          WORKFLOW_SHA: ${{ job.workflow_sha }}
+          DEPRECATED_REF: ${{ inputs.ref }}
+        run: |
+          # The shared script must come from the exact commit the caller's
+          # `uses:` resolved to (job.workflow_sha), never from a caller- or
+          # event-supplied ref: these workflows run privileged, with secrets,
+          # on pull_request_target / issue_comment / workflow_run, so checking
+          # out an input ref and executing it is untrusted-code execution and
+          # can poison the default-branch cache. Fail closed if GitHub does
+          # not name this workflow's commit, or if a legacy caller still
+          # passes a `ref` that disagrees with it (remove `ref`; pin `uses:`).
+          if ! [[ $WORKFLOW_SHA =~ ^[0-9a-f]{40}$ ]] || [ -z "$WORKFLOW_REPOSITORY" ]; then
+            echo "::error::job.workflow_sha/repository unavailable; refusing to check out shared code at an unpinned ref"
+            exit 1
+          fi
+          if [ -n "$DEPRECATED_REF" ] && [ "$DEPRECATED_REF" != "$WORKFLOW_SHA" ]; then
+            echo "::error::inputs.ref ($DEPRECATED_REF) != this workflow's commit ($WORKFLOW_SHA); remove the deprecated ref input and pin uses: to a full sha"
+            exit 1
+          fi
       - name: Checkout the shared reviewer
         uses: actions/checkout@v4
         with:
-          repository: SVRN-AGNT/Dale-OS
-          ref: ${{ inputs.ref }}
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
           path: shared
           sparse-checkout: ci/agent_review
           persist-credentials: false
