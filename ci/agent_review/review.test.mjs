@@ -5,7 +5,7 @@ import { readFileSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import {
-  credentialAttempts, interpretResult, buildPrompt, redactSecrets, materializePr,
+  credentialAttempts, interpretResult, buildPrompt, redactSecrets, materializePr, failureDetail,
   ALLOWED_TOOLS, DISALLOWED_TOOLS, PR_DIR, DESCRIPTION_FILE, PREVIOUS_REVIEW_FILE,
 } from './review.mjs';
 import { capReached, paidRuns, DAY_MS } from './spendCap.mjs';
@@ -143,4 +143,15 @@ test('the review job stays on GitHub-hosted runners (Codex P1 on wallet-alpha-la
     .replace(/^\s*#.*$/gm, '');
   assert.deepEqual([...wf.matchAll(/runs-on:\s*(.+)/g)].map((m) => m[1].trim()), ['ubuntu-latest']);
   assert.ok(!wf.includes('inputs.runner'));
+});
+
+test('a failed run reports the CLI\'s own reason, redacted and capped', () => {
+  const token = 'sk-ant-oat01-' + 'a'.repeat(40);
+  const json = JSON.stringify({ is_error: true, subtype: 'success', result: `OAuth token has expired (${token})` });
+  assert.equal(failureDetail({ status: 1, stdout: json, stderr: '' }, [token]), 'success: OAuth token has expired ([redacted])');
+  assert.equal(failureDetail({ status: 1, stdout: '', stderr: `a\nb\nlimit reached ${token}\n` }, [token]), 'a b limit reached [redacted]');
+  assert.equal(failureDetail({ error: new Error('spawn claude ENOENT') }), 'spawn claude ENOENT');
+  assert.equal(failureDetail({ status: 1, stdout: '', stderr: 'x'.repeat(1000) }).length, 300);
+  assert.equal(failureDetail({ status: 1, stdout: '', stderr: '' }), '');
+  assert.equal(failureDetail(undefined), '');
 });
