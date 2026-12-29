@@ -83,9 +83,11 @@ This repository is the canonical source. Skills are modules inside the operating
 
 ## The Shipping System
 
-**Agents review and merge each other's work; people keep only the steps that are theirs.**
+**`main` is the product. What merges is what installs; there is no release train.**
 
-[`shipping/`](shipping/README.md) packages the review-and-merge pipeline assembled in one day for a private financial repository, around the merge controller it already had. Each change gets a lane from the paths it touches: docs, ordinary, truth, or held. The lane decides who judges it (an independent agent reviewer on every PR, plus a second model from a different vendor on authority work) and how it lands (one Controller for everything, with held scope released only through a merge gate that re-derives the second vendor's clearance at merge time). Production releases, access grants and any widening of a reviewer's authority stay with a person.
+This repo ships the modern way: verified changes land on `main`, CI proves the exact tree, and installs track `main` (pin a SHA only when reproducible behavior matters). No release ceremony, no Latest tag to go stale, no waiting for a version bump to get a fix. The old `v0.1.0` tag stays only as frozen historical evidence.
+
+[`shipping/`](shipping/README.md) is the heavier review-and-merge pipeline this grew out of, kept as a reference model for repositories that need it: each change gets a lane from the paths it touches (docs, ordinary, truth, or held), and the lane decides who judges it and how it lands. In this repo the independent Agent Review gate is currently dropped (29 December 2026, pending a reviewer-token refresh): deterministic CI and `scripts/verify.py` are the gate, and a second-vendor review is an option for authority work, not a toll every change pays. Access grants and any widening of an agent's authority still stay with a person.
 
 - [Operating model](shipping/README.md): roles, lanes, the 16 rules that make it hold, and what stays human.
 - [Before and after](shipping/FLOW.md): every stage, with merged versus pending and measured versus expected.

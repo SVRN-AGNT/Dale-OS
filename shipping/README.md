@@ -1,6 +1,8 @@
 # The Shipping System
 
-**How agent-written changes get reviewed, merged and released without the owner in the routine loop.**
+**How agent-written changes get reviewed and merged without the owner in the routine loop.**
+
+> **Current state in this repo (29 December 2026): `main` is the product.** There is no release train and no GitHub Release marked Latest; what merges to `main` is what installs, verified by CI on the merge. The independent Agent Review gate described below is currently dropped here pending a reviewer-token refresh, so deterministic CI and `scripts/verify.py` are the gate. This document remains the reference model for repositories that want lane-based review; read its reviewer and release steps as options to adopt, not as this repo's current toll.
 
 > Risk picks the lane. The lane decides who judges and who lands. People keep only the steps that are theirs.
 
