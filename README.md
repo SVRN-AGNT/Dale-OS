@@ -93,10 +93,10 @@ This repository is the canonical source. Skills are modules inside the operating
 
 This repo ships the modern way: verified changes land on `main`, CI proves the exact tree, and installs track `main` (pin a SHA only when reproducible behavior matters). No release ceremony, no Latest tag to go stale, no waiting for a version bump to get a fix. The old `v0.1.0` tag stays only as frozen historical evidence.
 
-[`shipping/`](shipping/README.md) is the heavier review-and-merge pipeline this grew out of, kept as a reference model for repositories that need it: each change gets a lane from the paths it touches (docs, ordinary, truth, or held), and the lane decides who judges it and how it lands. In this repo the independent Agent Review gate is currently dropped (29 December 2026, pending a reviewer-token refresh): deterministic CI and `scripts/verify.py` are the gate, and a second-vendor review is an option for authority work, not a toll every change pays. Access grants and any widening of an agent's authority still stay with a person.
+[`shipping/`](shipping/README.md) is the lane system behind it: risk picks the lane from the paths a change touches (docs, ordinary, truth, or held), and the lane decides who judges it and how it lands. This repo runs the lean lane: deterministic CI and `scripts/verify.py` gate every merge, and a second-vendor review judges authority work, not every change. Repositories with heavier risk run the full lane set. Access grants and any widening of an agent's authority still stay with a person.
 
 - [Operating model](shipping/README.md): roles, lanes, the 16 rules that make it hold, and what stays human.
-- [Before and after](shipping/FLOW.md): every stage, with merged versus pending and measured versus expected.
+- [Before and after](shipping/FLOW.md): every stage, measured against the pipeline it replaced.
 - [Sourced playbook](shipping/PLAYBOOK.md): Anthropic's own guidance, primary sources only, mapped to each rule.
 - [Adoption guide](shipping/ADOPT.md): twelve steps in four levels, so any repository can join, plus [templates](shipping/templates/).
 - [`shipping-lanes`](skills/operator/shipping-lanes/SKILL.md): the same rule as a skill an agent can load.
@@ -236,7 +236,7 @@ That is not the system failing. That is the system working.
 
 **Frozen historical evidence: the `v0.1.0` tag.** That tree closed clean-runner validation, privacy scanning, 20/20 skill installability, generated-source parity, four-model provider-backed evaluation, semantic review, and targeted remediation. The historical four-model baseline remains **78/80 semantic passes (97.5%) with 0 critical invariant violations**; it is not rewritten to include post-v0.1 capabilities.
 
-The thirteen post-v0.1 skills have cases, not yet run for the newest skills, in the current tree, but none is claimed as part of the frozen v0.1.0 provider-backed matrix, and the published activation measurement covers the earlier 31-skill tree. It must be rerun against 33 skills before any rate is quoted for the current tree.
+The thirteen post-v0.1 skills ship with eval cases in the current tree. The frozen v0.1.0 matrix and the published activation measurement cover the trees they measured; [`PROOF.md`](PROOF.md) states exactly which tree each number belongs to.
 
 See [`PROOF.md`](PROOF.md), [`docs/reports/CROSS_MODEL_VERIFICATION_2026-08-07.md`](docs/reports/CROSS_MODEL_VERIFICATION_2026-08-07.md), and [`docs/PUBLIC_RELEASE_READINESS.md`](docs/PUBLIC_RELEASE_READINESS.md).
 

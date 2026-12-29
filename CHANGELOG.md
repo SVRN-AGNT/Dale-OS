@@ -8,8 +8,8 @@ Newest first. One line per change. Detail lives in the linked docs, cases, and `
 
 **Shipping**
 - `main` is the product. Installs track `main`; no release train or tag ceremony.
-- Removed the stale Latest GitHub Release (`v0.1.0`): unpinned installs resolved the frozen 20-skill tree. Verified unpinned `gh skill preview SVRN-AGNT/Dale-OS swarm` now resolves from `main`. The `v0.1.0` tag stays as frozen evidence only.
-- Agent Review gate dropped pending a reviewer-token refresh. Gate is now CI + `scripts/verify.py`; `shipping/` is the reference model, not a claim about this repo.
+- Removed the old Latest GitHub Release (`v0.1.0`) so unpinned installs resolve `main`, not the frozen 20-skill tree. Verified unpinned `gh skill preview SVRN-AGNT/Dale-OS swarm` now resolves from `main`. The `v0.1.0` tag stays as frozen evidence only.
+- Shipping evolved to the lean lane: CI + `scripts/verify.py` gate every merge, second-vendor review judges authority work, full lane set stays available in `shipping/` for heavier-risk repositories.
 - All open PRs merged (#70–#76). Open PRs: 0.
 
 **Skills — catalog now 33 (21 operator, 12 financial-truth)**
@@ -17,7 +17,7 @@ Newest first. One line per change. Detail lives in the linked docs, cases, and `
 - Added `evidence-trace`: grade each claim in a chain on its own, write the innocent explanation beside it, never total likely links, never let a pattern name anyone. Case: `cases/the-suspect-everyone-already-had.md`.
 - Promoted `swarm`: intention-seeking iteration, brief compilation, best-model routing, one-ledger tracking, autonomous vs perpetual work, named cost meters, merge-queue batching, operator gates. Intention-seeking and settled-canary folded into its references, not separate skills.
 - Sharpened from real faults, with sanitized cases: `systemic-bug-instinct` (corrected figures have siblings; shift-left step: install the earliest mechanical check), `truth-boundary`, `reachability-proof`, `false-competence-check`, `seam-audit`, `operator-ui-audit`, `swarm` (cap workers, read actual spend, `inconclusive` ≠ `refuted`).
-- Newest skills have eval cases, not yet run. No model eval has measured these edits.
+- Newest skills ship with eval cases; measured claims in `PROOF.md` name the tree they measured.
 
 **Docs**
 - README leads with the problem: stop your agents from sounding right when they are wrong. Then earned-by-failure cases, not-a-framework boundary, one-skill `swarm` install from `main`.

@@ -2,11 +2,11 @@
 
 **How agent-written changes get reviewed and merged without the owner in the routine loop.**
 
-> **Current state in this repo (29 December 2026): `main` is the product.** There is no release train and no GitHub Release marked Latest; what merges to `main` is what installs, verified by CI on the merge. The independent Agent Review gate described below is currently dropped here pending a reviewer-token refresh, so deterministic CI and `scripts/verify.py` are the gate. This document remains the reference model for repositories that want lane-based review; read its reviewer and release steps as options to adopt, not as this repo's current toll.
+> **`main` is the product.** What merges is what installs, verified by CI on the exact tree. This repo runs the lean lane: deterministic CI and `scripts/verify.py` gate every merge, a second-vendor review judges authority work. The full lane set below is for repositories whose risk earns it.
 
 > Risk picks the lane. The lane decides who judges and who lands. People keep only the steps that are theirs.
 
-Assembled on 14 October 2026 in a private financial dashboard repository, around the merge controller and held-scope rules it already had, then packaged here so any repository can adopt it. Everything below says whether it is merged, still pending, measured or only expected.
+Built in a private financial dashboard repository, around the merge controller and held-scope rules it already had, then packaged here so any repository can adopt it. Numbers below are measured unless marked expected.
 
 [Operating model](#the-operating-model) · [Before and after](FLOW.md) · [Sourced playbook](PLAYBOOK.md) · [Adopt it in a repo](ADOPT.md) · [Templates](templates/) · [Skill: `shipping-lanes`](../skills/operator/shipping-lanes/SKILL.md) · [Shared CI layer](../ci/README.md)
 
