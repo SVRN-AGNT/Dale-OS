@@ -31,7 +31,7 @@ The verification command rebuilds generated artifacts first and validates source
 
 ## Pull requests
 
-Keep one concern per PR when practical. State scope-IN and scope-OUT. Include the test/eval that proves the change. Run `python scripts/verify.py` before review. Do not weaken a guard just to make a change pass.
+Keep one concern per PR when practical. State what is in scope and what is out of scope. Include the test/eval that proves the change. Run `python scripts/verify.py` before review. Do not weaken a guard just to make a change pass.
 
 If a change alters a public capability, skill catalog, or evidence claim, update version/changelog/proof surfaces in the same PR. Historical release evidence must remain historical; do not rewrite an old benchmark to describe a newer tree.
 
