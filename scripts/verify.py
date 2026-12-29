@@ -19,6 +19,7 @@ PYTHON_STEPS = [
     ("check financial tool invariants", [sys.executable, "evals/invariants/test_tool_invariants.py"]),
     ("prove the invariants catch seeded bugs", [sys.executable, "evals/invariants/mutation_check.py"]),
     ("validate model eval contracts", [sys.executable, "scripts/validate_eval_contracts.py"]),
+    ("test empirical harness contracts", ["node", "evals/harness/contract.test.mjs"]),
     (
         "validate receipt transitions",
         [
