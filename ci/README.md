@@ -35,7 +35,15 @@ Run it locally with `python ci/ci_hygiene.py <repo-root>`.
 
 Callers pin a commit sha, never a branch, so a change here cannot change
 another repository's CI without that repository taking the new sha in a
-reviewed PR. `ci-hygiene.yml` takes the same sha as its `ref` input, so the
+reviewed PR. `ci-pm-review.yml`, `ci-agent-review.yml` and `ci-merge-lane.yml`
+check their shared script out at `job.workflow_sha` -- the exact commit the
+caller's `uses:` resolved to -- and never at a caller- or event-supplied ref:
+they run privileged (secrets, write token) on `issue_comment`,
+`pull_request_target` and `workflow_run`, so executing code from an input ref
+would be untrusted-code execution and could poison the default-branch cache.
+Their old `ref` input is deprecated: still accepted so existing callers run,
+but it must equal `job.workflow_sha` or the job fails closed; new callers omit
+it. `ci-hygiene.yml` still takes the same sha as its `ref` input, so the
 workflow and the checker it runs always come from the same commit.
 
 ## Runners
@@ -80,7 +88,6 @@ jobs:
     permissions: { contents: read, issues: write, pull-requests: write, checks: write, actions: read }
     uses: SVRN-AGNT/Dale-OS/.github/workflows/ci-pm-review.yml@<sha>
     with:
-      ref: <sha>
       comment_id: ${{ github.event.comment.id || inputs.comment_id }}
       held_paths: '^\.github/workflows/'   # add the repository's own held paths
       # optional: control_issue, contract_path, allowed_authors, model, effort
@@ -151,7 +158,6 @@ jobs:
     permissions: { contents: read, issues: write, pull-requests: write, checks: write, actions: read }
     uses: SVRN-AGNT/Dale-OS/.github/workflows/ci-pm-review.yml@<sha>
     with:
-      ref: <sha>
       comment_id: ${{ github.event.comment.id || inputs.comment_id }}
       held_paths: '^\.github/workflows/'
       provider: chatgpt
@@ -290,7 +296,6 @@ jobs:
     permissions: { contents: read, pull-requests: write, checks: write, actions: read }
     uses: SVRN-AGNT/Dale-OS/.github/workflows/ci-agent-review.yml@<sha>
     with:
-      ref: <sha>
       pr: ${{ github.event.pull_request.number || inputs.pr }}
       held_paths: '^\.github/workflows/'   # add the repository's own held paths
       # optional: base_ref, allowed_authors, daily_cap, model, budget_usd
@@ -335,7 +340,6 @@ jobs:
     permissions: { contents: write, pull-requests: write, issues: read, checks: read, actions: read, statuses: read }
     uses: SVRN-AGNT/Dale-OS/.github/workflows/ci-merge-lane.yml@<sha>
     with:
-      ref: <sha>
       held_paths: '<the same regex the PM caller passes>'
       required_workflows: |                # the repository's CI workflow files, one per line; '' only with no CI
         .github/workflows/<ci>.yml

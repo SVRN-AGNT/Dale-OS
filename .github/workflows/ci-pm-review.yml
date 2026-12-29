@@ -19,7 +19,6 @@
 #       permissions: { contents: read, issues: write, pull-requests: write, checks: write, actions: read }
 #       uses: <owner>/Dale-OS/.github/workflows/ci-pm-review.yml@<sha>
 #       with:
-#         ref: <sha>   # the same sha, so the script matches the workflow
 #         comment_id: ${{ github.event.comment.id || inputs.comment_id }}
 #       secrets:
 #         openai_api_key: ${{ secrets.OPENAI_API_KEY }}
@@ -57,9 +56,10 @@ on:
   workflow_call:
     inputs:
       ref:
-        description: Dale-OS ref to take the script from; pin it to the same sha as `uses:`
+        description: "Deprecated: ignored for checkout (shared code comes from job.workflow_sha, the exact commit uses: resolved to). Kept optional so existing callers still run; if set it must equal that sha."
         type: string
-        required: true
+        required: false
+        default: ''
       comment_id:
         description: The HANDOFF comment to answer
         type: string
@@ -162,11 +162,33 @@ jobs:
           path: caller
           fetch-depth: 0
           persist-credentials: false
+      - name: Pin the shared code to this workflow's own commit
+        env:
+          WORKFLOW_REPOSITORY: ${{ job.workflow_repository }}
+          WORKFLOW_SHA: ${{ job.workflow_sha }}
+          DEPRECATED_REF: ${{ inputs.ref }}
+        run: |
+          # The shared script must come from the exact commit the caller's
+          # `uses:` resolved to (job.workflow_sha), never from a caller- or
+          # event-supplied ref: these workflows run privileged, with secrets,
+          # on pull_request_target / issue_comment / workflow_run, so checking
+          # out an input ref and executing it is untrusted-code execution and
+          # can poison the default-branch cache. Fail closed if GitHub does
+          # not name this workflow's commit, or if a legacy caller still
+          # passes a `ref` that disagrees with it (remove `ref`; pin `uses:`).
+          if ! [[ $WORKFLOW_SHA =~ ^[0-9a-f]{40}$ ]] || [ -z "$WORKFLOW_REPOSITORY" ]; then
+            echo "::error::job.workflow_sha/repository unavailable; refusing to check out shared code at an unpinned ref"
+            exit 1
+          fi
+          if [ -n "$DEPRECATED_REF" ] && [ "$DEPRECATED_REF" != "$WORKFLOW_SHA" ]; then
+            echo "::error::inputs.ref ($DEPRECATED_REF) != this workflow's commit ($WORKFLOW_SHA); remove the deprecated ref input and pin uses: to a full sha"
+            exit 1
+          fi
       - name: Checkout the shared PM script
         uses: actions/checkout@v4
         with:
-          repository: SVRN-AGNT/Dale-OS
-          ref: ${{ inputs.ref }}
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
           path: shared
           # Full history: a PR that moves a caller's Dale-OS pin names a newer
           # commit, and the PM must be able to read that commit to rule on it.
@@ -280,10 +302,33 @@ jobs:
       ruling: ${{ steps.judge.outputs.ruling }}
       seal: ${{ steps.judge.outputs.seal }}
     steps:
-      - uses: actions/checkout@v4
+      - name: Pin the shared code to this workflow's own commit
+        env:
+          WORKFLOW_REPOSITORY: ${{ job.workflow_repository }}
+          WORKFLOW_SHA: ${{ job.workflow_sha }}
+          DEPRECATED_REF: ${{ inputs.ref }}
+        run: |
+          # The shared script must come from the exact commit the caller's
+          # `uses:` resolved to (job.workflow_sha), never from a caller- or
+          # event-supplied ref: these workflows run privileged, with secrets,
+          # on pull_request_target / issue_comment / workflow_run, so checking
+          # out an input ref and executing it is untrusted-code execution and
+          # can poison the default-branch cache. Fail closed if GitHub does
+          # not name this workflow's commit, or if a legacy caller still
+          # passes a `ref` that disagrees with it (remove `ref`; pin `uses:`).
+          if ! [[ $WORKFLOW_SHA =~ ^[0-9a-f]{40}$ ]] || [ -z "$WORKFLOW_REPOSITORY" ]; then
+            echo "::error::job.workflow_sha/repository unavailable; refusing to check out shared code at an unpinned ref"
+            exit 1
+          fi
+          if [ -n "$DEPRECATED_REF" ] && [ "$DEPRECATED_REF" != "$WORKFLOW_SHA" ]; then
+            echo "::error::inputs.ref ($DEPRECATED_REF) != this workflow's commit ($WORKFLOW_SHA); remove the deprecated ref input and pin uses: to a full sha"
+            exit 1
+          fi
+      - name: Checkout the shared PM script
+        uses: actions/checkout@v4
         with:
-          repository: SVRN-AGNT/Dale-OS
-          ref: ${{ inputs.ref }}
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
           path: shared
           sparse-checkout: ci
           persist-credentials: false
@@ -311,10 +356,33 @@ jobs:
       issues: write
       pull-requests: write
     steps:
-      - uses: actions/checkout@v4
+      - name: Pin the shared code to this workflow's own commit
+        env:
+          WORKFLOW_REPOSITORY: ${{ job.workflow_repository }}
+          WORKFLOW_SHA: ${{ job.workflow_sha }}
+          DEPRECATED_REF: ${{ inputs.ref }}
+        run: |
+          # The shared script must come from the exact commit the caller's
+          # `uses:` resolved to (job.workflow_sha), never from a caller- or
+          # event-supplied ref: these workflows run privileged, with secrets,
+          # on pull_request_target / issue_comment / workflow_run, so checking
+          # out an input ref and executing it is untrusted-code execution and
+          # can poison the default-branch cache. Fail closed if GitHub does
+          # not name this workflow's commit, or if a legacy caller still
+          # passes a `ref` that disagrees with it (remove `ref`; pin `uses:`).
+          if ! [[ $WORKFLOW_SHA =~ ^[0-9a-f]{40}$ ]] || [ -z "$WORKFLOW_REPOSITORY" ]; then
+            echo "::error::job.workflow_sha/repository unavailable; refusing to check out shared code at an unpinned ref"
+            exit 1
+          fi
+          if [ -n "$DEPRECATED_REF" ] && [ "$DEPRECATED_REF" != "$WORKFLOW_SHA" ]; then
+            echo "::error::inputs.ref ($DEPRECATED_REF) != this workflow's commit ($WORKFLOW_SHA); remove the deprecated ref input and pin uses: to a full sha"
+            exit 1
+          fi
+      - name: Checkout the shared PM script
+        uses: actions/checkout@v4
         with:
-          repository: SVRN-AGNT/Dale-OS
-          ref: ${{ inputs.ref }}
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
           path: shared
           sparse-checkout: ci
           persist-credentials: false

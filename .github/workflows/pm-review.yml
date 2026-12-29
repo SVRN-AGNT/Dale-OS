@@ -2,7 +2,8 @@
 # ruling from Codex's own GitHub review (ChatGPT plan, no API key), with no
 # person relaying it. The HANDOFF asks Codex (`@codex review`); the PM rules when
 # Codex's summary comment says it finished that head. Uses the local copy of the
-# shared workflow, so the ref is this commit. Other repositories pin a Dale-OS sha.
+# shared workflow; its script is checked out at that workflow's own commit
+# (job.workflow_sha). Other repositories pin a Dale-OS sha in `uses:`.
 name: pm-review
 
 on:
@@ -44,7 +45,6 @@ jobs:
       actions: read
     uses: ./.github/workflows/ci-pm-review.yml
     with:
-      ref: ${{ github.sha }}
       comment_id: ${{ github.event.comment.id || inputs.comment_id }}
       expected_pr: ${{ inputs.pr }}
       # CI and the PM's own caller are held: a PR that edits them gets the high bar.

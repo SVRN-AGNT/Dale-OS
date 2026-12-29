@@ -1,6 +1,7 @@
 # Independent Claude review of this repository's own PRs, billed to the Claude
 # subscription. Uses the local copy of the shared workflow, so the reviewer is
-# the merged base's (pull_request_target); other repositories pin a Dale-OS sha.
+# the merged base's (pull_request_target) and its script is checked out at that
+# workflow's own commit (job.workflow_sha); other repositories pin a Dale-OS sha.
 name: agent-review
 
 on:
@@ -33,7 +34,6 @@ jobs:
       actions: read
     uses: ./.github/workflows/ci-agent-review.yml
     with:
-      ref: ${{ github.sha }}
       pr: ${{ github.event.pull_request.number || inputs.pr }}
       # CI and the shared layer are held: a PR that edits them gets the high bar.
       held_paths: '^(\.github/workflows/|ci/)'
