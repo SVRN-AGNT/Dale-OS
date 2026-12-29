@@ -9,6 +9,8 @@ Skills, deterministic checks, and evals for AI agents doing consequential softwa
 
 Every rule here was earned by a real failure: an agent fixed a symptom instead of the cause, reopened a decision already made, called a PR "shipped" before it landed, or produced a clean-looking number from dirty records. The sanitized incidents are in [`cases/`](cases/) — read one and you will recognize your own agent.
 
+**Agents:** start at [`AGENTS.md`](AGENTS.md), route by failure class in `machine/failure-classes.json`, and load one skill, not the repo. Humans: install below.
+
 This is not a framework and not a prompt pack. It is a control plane you bolt onto the agent you already use: small skills that teach judgment, deterministic tools that refuse to guess, and evals that try to break both before real work does. Start with one skill. Add another only when a failure class shows up in your work.
 
 <picture>
@@ -226,7 +228,7 @@ That is not the system failing. That is the system working.
 
 ## Status
 
-**Current tree: `main`, shipping continuously.** 33 skills (including `swarm`, `evidence-trace`, and `precedent-audit`), the agentic-engineering layer, two Claude Code plugins, the shared CI layer and the Shipping System. Merges land when CI and review pass; there is no version ceremony between a fix and an install.
+**Current tree: `main`, shipping continuously.** 33 skills (including `swarm`, `evidence-trace`, and `precedent-audit`), the agentic-engineering layer, two Claude Code plugins, the shared CI layer and the Shipping System. Merges land when CI passes; there is no version ceremony between a fix and an install.
 
 **Frozen historical evidence: the `v0.1.0` tag.** That tree closed clean-runner validation, privacy scanning, 20/20 skill installability, generated-source parity, four-model provider-backed evaluation, semantic review, and targeted remediation. The historical four-model baseline remains **78/80 semantic passes (97.5%) with 0 critical invariant violations**; it is not rewritten to include post-v0.1 capabilities.
 

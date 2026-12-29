@@ -133,5 +133,5 @@ As of 25 October 2026, from the workflow files on each repository's default bran
 | ACFDashboard (private, reference) | Agent Review, the PM, and its own Integration Controller as the sole lander, which releases held scope through the shared merge gate (`ci/merge_gate.py`) |
 | Dale-OS (public) | The shared layer itself, run on this repository: CI floor, Agent Review, the PM and the merge lane |
 | ACF-Docs (public) | Agent Review, the PM and the merge lane |
-| wallet-alpha-lab (private) | Agent Review, the PM and the merge lane |
+| a private financial repository | Agent Review, the PM and the merge lane |
 | chaz-automation (private) | Agent Review, the PM and the merge lane; vault docs self-merge under a written decision |

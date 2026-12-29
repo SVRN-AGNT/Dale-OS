@@ -124,7 +124,7 @@ reads run records, so its caller grants `actions: read`; without it every
 failure keeps counting.
 A caller's `ignore_checks` input (one `workflow path#job name` per line) names
 a job whose failed run says nothing about the PR. Owner ruling 2026-10-19: only
-ACF's merge controller, `.github/workflows/integration-controller.yml#Elect
+the reference repository's merge controller, `.github/workflows/integration-controller.yml#Elect
 and merge one eligible PR`, whose job runs on the PR head and once read as a
 CORRECT when GitHub refused to start it (an issue in a private repository). Any other entry needs the
 owner's word. Only a finished run (failure, cancelled, timed out, startup

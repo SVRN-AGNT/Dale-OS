@@ -40,7 +40,7 @@ Historical release evidence is immutable. Do not rewrite an old benchmark to des
 
 ## Safety
 
-- [ ] No credentials, private financial data, or proprietary ACF internals are included.
+- [ ] No credentials, private financial data, or proprietary product internals are included.
 - [ ] Financial mutation remains disabled unless this PR is explicitly architecture-level work.
 - [ ] No guard was weakened merely to make the change pass.
 
