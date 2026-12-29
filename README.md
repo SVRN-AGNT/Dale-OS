@@ -1,12 +1,16 @@
 # Dale OS
 
-**Skills, deterministic checks and evals for AI agents doing high-stakes software and financial work.**
+**Stop your agents from sounding right when they are wrong.**
+
+Skills, deterministic checks, and evals for AI agents doing consequential software and financial work — where a confident wrong answer costs more than no answer.
 
 [![validate](https://github.com/SVRN-AGNT/Dale-OS/actions/workflows/validate.yml/badge.svg)](https://github.com/SVRN-AGNT/Dale-OS/actions/workflows/validate.yml)
 [![Release](https://img.shields.io/github/v/release/SVRN-AGNT/Dale-OS?sort=semver)](https://github.com/SVRN-AGNT/Dale-OS/releases)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-The rules come from real failures: an agent that fixed a symptom, reopened a settled decision, called a PR "shipped", or produced a clean-looking number from dirty records. Sanitized incidents are in [`cases/`](cases/).
+Every rule here was earned by a real failure: an agent fixed a symptom instead of the cause, reopened a decision already made, called a PR "shipped" before it landed, or produced a clean-looking number from dirty records. The sanitized incidents are in [`cases/`](cases/) — read one and you will recognize your own agent.
+
+This is not a framework and not a prompt pack. It is a control plane you bolt onto the agent you already use: small skills that teach judgment, deterministic tools that refuse to guess, and evals that try to break both before real work does. Start with one skill. Add another only when a failure class shows up in your work.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/basis-proof-dark.svg">
