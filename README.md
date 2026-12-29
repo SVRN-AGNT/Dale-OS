@@ -1,12 +1,15 @@
 # Dale OS
 
-**Skills, deterministic checks and evals for AI agents doing high-stakes software and financial work.**
+**Stop your agents from sounding right when they are wrong.**
+
+Skills, deterministic checks, and evals for AI agents doing consequential software and financial work — where a confident wrong answer costs more than no answer.
 
 [![validate](https://github.com/SVRN-AGNT/Dale-OS/actions/workflows/validate.yml/badge.svg)](https://github.com/SVRN-AGNT/Dale-OS/actions/workflows/validate.yml)
-[![Release](https://img.shields.io/github/v/release/SVRN-AGNT/Dale-OS?sort=semver)](https://github.com/SVRN-AGNT/Dale-OS/releases)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-The rules come from real failures: an agent that fixed a symptom, reopened a settled decision, called a PR "shipped", or produced a clean-looking number from dirty records. Sanitized incidents are in [`cases/`](cases/).
+Every rule here was earned by a real failure: an agent fixed a symptom instead of the cause, reopened a decision already made, called a PR "shipped" before it landed, or produced a clean-looking number from dirty records. The sanitized incidents are in [`cases/`](cases/) — read one and you will recognize your own agent.
+
+This is not a framework and not a prompt pack. It is a control plane you bolt onto the agent you already use: small skills that teach judgment, deterministic tools that refuse to guess, and evals that try to break both before real work does. Start with one skill. Add another only when a failure class shows up in your work.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/basis-proof-dark.svg">
@@ -48,6 +51,14 @@ In Claude Code (two plugins, so you load only the half you need):
 ```
 
 Any Agent Skills host (Codex, Cursor, and others): `npx skills add SVRN-AGNT/Dale-OS`, or one skill at a time with `gh skill install SVRN-AGNT/Dale-OS <skill>`. Pinning and preview-before-install are in [INSTALL.md](INSTALL.md).
+
+**Start with one skill.** For multi-agent work, install only `swarm`, preview it first, and load the rest of the catalog only when a failure class calls for it:
+
+```bash
+npx skills add SVRN-AGNT/Dale-OS --skill swarm
+```
+
+**`main` is the product.** There is no release train to wait for: what merges to `main` is what installs, verified by CI on the merge. Install from `main` with the `npx` command above. One caveat, plainly: `gh skill install` without `--pin` resolves the old `v0.1.0` tag (20 skills, no `swarm`), so for `gh` either pin a current SHA from `main` or use `npx`. Pin a SHA when reproducible behavior matters; otherwise track `main`.
 
 **If you are an agent:** read [`AGENTS.md`](AGENTS.md). If you already know what is broken, start with `machine/failure-classes.json`. If the work spans multiple failure classes, use `machine/compositions.json`. Do not load the whole repo.
 
@@ -126,6 +137,7 @@ For coding agents and agentic software work:
 - `seam-audit` — each side can be right while the system is wrong; audit the join.
 - `shipping-lanes` — risk picks the lane; the lane picks the judge and the lander.
 - `evidence-trace` — a trail is as strong as its weakest link; grade the claim, not the case.
+- `precedent-audit` — precedent before invention; a new label is a claim the system gets to vote on.
 
 ### Advanced agentic engineering
 
@@ -212,11 +224,11 @@ That is not the system failing. That is the system working.
 
 ## Status
 
-**Current tree: 0.2.0-dev.** Since v0.1.0 it adds twelve skills (32 in all, including `swarm`), the agentic-engineering layer, two Claude Code plugins, the shared CI layer and the Shipping System.
+**Current tree: `main`, shipping continuously.** 33 skills (including `swarm`, `evidence-trace`, and `precedent-audit`), the agentic-engineering layer, two Claude Code plugins, the shared CI layer and the Shipping System. Merges land when CI and review pass; there is no version ceremony between a fix and an install.
 
 **Frozen public release evidence: v0.1.0.** That release closed clean-runner validation, privacy scanning, 20/20 skill installability, generated-source parity, four-model provider-backed evaluation, semantic review, and targeted remediation. The historical four-model baseline remains **78/80 semantic passes (97.5%) with 0 critical invariant violations**; it is not rewritten to include post-v0.1 capabilities.
 
-The twelve post-v0.1 skills have their own activation and behavioral cases in the current tree (`evidence-trace` was added after the last measured runs), but none is claimed as part of the frozen v0.1.0 provider-backed matrix.
+The thirteen post-v0.1 skills have cases, not yet run for the newest skills, in the current tree, but none is claimed as part of the frozen v0.1.0 provider-backed matrix, and the published activation measurement covers the earlier 31-skill tree. It must be rerun against 33 skills before any rate is quoted for the current tree.
 
 See [`PROOF.md`](PROOF.md), [`docs/reports/CROSS_MODEL_VERIFICATION_2026-08-07.md`](docs/reports/CROSS_MODEL_VERIFICATION_2026-08-07.md), and [`docs/PUBLIC_RELEASE_READINESS.md`](docs/PUBLIC_RELEASE_READINESS.md).
 
@@ -224,4 +236,4 @@ See [`PROOF.md`](PROOF.md), [`docs/reports/CROSS_MODEL_VERIFICATION_2026-08-07.m
 
 Dale OS is partly what happens when one messy human tries to run a small institution out of one skull. Dale is a solopreneur juggling finance, software, product, research, QA, and the organizational chaos between them while trying to build financial software with institutional-style discipline. The brain is useful; the queue is not. Dale OS externalizes the operating rules so AI can absorb more of that complexity **without amplifying the chaos**.
 
-Designed and curated by Dale Powell from real human-agent operating experience while building ACF Dashboard and related systems. The public package is intentionally generalized: ACF-specific scoring logic, personal financial data and proprietary product internals do not belong here.
+Designed and curated by Dale Powell from real human-agent operating experience building consequential software and financial systems. The public package is intentionally generalized: product-specific scoring logic, personal financial data and proprietary internals do not belong here.

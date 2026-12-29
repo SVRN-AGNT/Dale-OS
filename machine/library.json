@@ -137,6 +137,12 @@
               "name": "seam-audit",
               "path": "skills/operator/seam-audit/SKILL.md",
               "tagline": "Each side can be right while the system is wrong."
+            },
+            {
+              "name": "precedent-audit",
+              "path": "skills/operator/precedent-audit/SKILL.md",
+              "tagline": "Precedent before invention; the system gets a vote on every new label.",
+              "call": "E2.4"
             }
           ]
         },

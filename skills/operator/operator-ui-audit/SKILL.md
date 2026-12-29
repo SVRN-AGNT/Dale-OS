@@ -17,6 +17,8 @@ description: Audit dense operational or financial UI before restyling or patchin
 4. Identify the top three changes by leverage, not the longest list of cosmetic issues.
 5. Prefer shared primitives and existing design rules over bespoke decoration.
 6. Preserve dense information when density is useful; improve hierarchy before removing data.
+7. When one input can be refused or flagged for more than one reason, find which reason the screen puts first: the first check to fail, or the first in a collected list. Settle what each thing is (which account, which record) before anything else, because a comparison on the wrong record means nothing. Among the remaining reasons, the one the operator can act on should be checked first. Otherwise the screen shows a reason that is true but sends the operator to fix the wrong thing. Report a wrong order as a finding; once it is confirmed as the cause, fix it under `systemic-bug-instinct`.
+8. A first-match table that turns names or patterns into labels follows the same rule: put the narrower patterns before the broader ones, and pin the order with a test. If two patterns overlap and neither contains the other, make them exclusive rather than relying on order.
 
 ## Falsify it
 

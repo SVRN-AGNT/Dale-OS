@@ -223,6 +223,15 @@
       "deterministic_companion": false
     },
     {
+      "name": "precedent-audit",
+      "family": "operator",
+      "path": "skills/operator/precedent-audit/SKILL.md",
+      "description": "Use before inventing a parameter, label, category, workflow, or semantic model for a product or system. Audit how the system already handles the same case, falsify the framing of the brief, and flag the exact gap instead of inventing methodology when precedent is insufficient. Do not use when an explicit specification already settles the semantics.",
+      "rule": "**Precedent before invention. A new label is a claim about the system, and the system gets a vote.** Most invented parameters are not wrong in the abstract. They are wrong because the product already encodes the same distinction under another name, and the new one silently disagrees with it. Implementing a brief faithfully is not success when the brief's framing is the defect.",
+      "falsify": "Ask whether an existing term already covers the case, whether two different claims share one label, and whether the brief's framing was ever tested against precedent. If the new parameter exists because designing it was faster than looking, or its meaning cannot be stated against the system's existing terms, it fails. When a specification explicitly settles the semantics, follow the specification and skip the audit.",
+      "deterministic_companion": false
+    },
+    {
       "name": "protected-boundary",
       "family": "operator",
       "path": "skills/operator/protected-boundary/SKILL.md",
