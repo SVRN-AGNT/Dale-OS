@@ -4,7 +4,7 @@
 One case per corpus row. A positive row checks that its skill fires and that no other Dale OS
 skill does; a confuser row checks that the forbidden skill does not fire and that the run
 ended in an answer. Each case loads both skill families, as the install lines in INSTALL.md do, so a
-skill has to win against all 31. Regenerate after editing the corpus. verify.py rebuilds the cases, CI fails if the tracked copy differs, and validate_repo.py fails if a generated case is not committed.
+skill has to win against all the others. Regenerate after editing the corpus. verify.py rebuilds the cases, CI fails if the tracked copy differs, and validate_repo.py fails if a generated case is not committed.
 """
 from __future__ import annotations
 import json, re, shutil

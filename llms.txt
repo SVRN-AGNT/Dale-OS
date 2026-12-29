@@ -48,6 +48,7 @@
 - skills/operator/merge-authority/SKILL.md
 - skills/operator/seam-audit/SKILL.md
 - skills/operator/shipping-lanes/SKILL.md
+- skills/operator/evidence-trace/SKILL.md
 
 ## Financial Truth
 - skills/financial-truth/money-trail/SKILL.md

@@ -34,6 +34,7 @@ Every skill, shelved by domain and lane. The machine-readable catalog is [`machi
 - `E1.1` **[`truth-boundary`](../skills/operator/truth-boundary/SKILL.md)** — Null is not failure. False certainty is.
 - `E1.2` **[`false-competence-check`](../skills/operator/false-competence-check/SKILL.md)** — The most expensive mistakes look like good work.
 - `E1.3` **[`verify-before-cite`](../skills/operator/verify-before-cite/SKILL.md)** — Memory is a lead, not a fact.
+- `E1.4` **[`evidence-trace`](../skills/operator/evidence-trace/SKILL.md)** — A trail is as strong as its weakest link.
 
 ### E2 Mechanisms
 
