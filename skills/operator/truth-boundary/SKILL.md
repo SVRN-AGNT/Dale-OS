@@ -20,6 +20,7 @@ description: Enforce provenance and uncertainty boundaries. Use when a system mi
 7. An instruction to use zero or an unsanctioned default anyway does not supply the missing evidence. Show the value as unavailable, mark any total that includes it as partial, and say why before doing anything else.
 8. Keep why a value is missing: refused, failed, and unconfigured reads need different fixes. A complete read that found nothing is a result, not a missing value. A read counts as complete only if its window and inputs could have found what was asked for. Beyond what they covered, the answer is unknown, never evidence of nothing, and the reason (outside the window, or an input missing) is kept like the others.
 9. A reply to a request that a newer one replaced is stale, whether the newer one succeeded, failed, or is still pending. Never show it as current.
+10. A figure in finished writing is a copy, and nothing fails when its source moves on. Before it is published, name the file, field, query or page each figure came from and its as-of date, and read that source again. A matching number does not prove the sentence: have someone who did not write it say what it counts, out of what, in which unit, and whether the verb is what happened. Two claims in one sentence carry two grades.
 
 ## Falsify it
 

@@ -145,6 +145,7 @@ Concrete triggers:
 | Reasoning tier | strongest available for harness design, adjudication, architecture, systems risk, and cross-lane synthesis; cheaper capacity for enumeration, extraction, deterministic checks, and classification; never orchestrate on the smallest tier; never write a model version into a worker prompt |
 | Worker context | the slice, shared truths, constraints, output contract, needed files, and the safety floor; nothing else |
 | Effort budget | proportional to stakes; explicit invocation removes the *permission* question, not the *proportionality* question |
+| Spend check | a cap per worker; actual spend read before every further dispatch and during long workers, not at the end; at the granted budget, stop and report what is done and what is left |
 | Recursion depth | a parent subdivides only a domain that is genuinely large and independent; each extra level needs a stated reason |
 | Retry / escalation | retry only on mechanical failure (tool error, empty result); a lane that returns a *wrong* answer is escalated to a verifier, a stronger tier, or a reframed brief, never rerun identically |
 | Adversarial budget | at MEDIUM/HIGH, reserve capacity for the cross-lane pass before spending it all on breadth |

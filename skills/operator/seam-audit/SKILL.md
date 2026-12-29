@@ -17,7 +17,8 @@ Most dangerous defects produce values that look coherent. They live where two re
 2. **Ask the seam questions for each pair:**
    - **Definition.** Do both sides mean the same thing by the word, such as "unverified", "deleted", "complete", "available"?
    - **Shape.** Does a result field read on one side exist under that name on the other? A success flag spelled differently reads as failure, or as success, by accident.
-   - **Projection.** Does a summary or list view drop fields that carry the meaning, and does anything downstream treat it as the full record?
+   - **Projection.** Does a summary or list view drop fields that carry the meaning, and does anything downstream treat it as the full record? A list cut by a cap carries the full count and says how much it leaves out. Never total the kept rows and call it the whole.
+   - **Precision.** Is a value rounded for display or storage then compared, ranked, bucketed, or tested against a threshold? Decide on the unrounded value unless the governing rule itself sets the rounding. If only the rounded value was kept, a result near the bar is unknown. Near a bar, show enough digits that 4.996 is not displayed as 5 beside a verdict that it fell short.
    - **Preview and commit.** Does the dry run check the same conditions as the real write?
    - **Readers.** When several readers parse one external format, do they accept and reject the same files when each parses by the format's own quoting and spacing rules, never by matching raw text? Prefer one shared parser. Where several must remain, test them all against one shared synthetic fixture, so a format change reaches every one.
    - **Clocks.** Are event time, recorded time, settlement time, and effective time being collapsed into one?
