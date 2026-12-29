@@ -80,9 +80,9 @@ What this does and does not show:
 
 These checks prove structure and deterministic contracts for the current tree. They do **not** retroactively add SWARM to the frozen v0.1.0 provider-backed model matrix.
 
-## Frozen v0.1.0 release proof
+## Frozen v0.1.0 tag proof
 
-The public v0.1.0 release evidence remains historical and unchanged:
+The `v0.1.0` tag evidence remains historical and unchanged. Its GitHub Release was removed in December 2026 so no stale Latest release outranks `main`; the tag is retained for reproducibility:
 
 - 20 canonical skills validated and packaged independently.
 - 40 activation cases covered one positive route and one confuser per skill.

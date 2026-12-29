@@ -67,11 +67,11 @@ gh skill install SVRN-AGNT/Dale-OS execution-charter
 ```
 
 `swarm` is the recommended first install for multi-agent work. `main` is
-the product and installs track it; there is no release to wait for. One
-caveat: `gh skill install` without `--pin` resolves the old `v0.1.0` tag,
-which predates `swarm`, so use the `npx` command above or pin a current
-SHA from `main`. Pin a SHA when reproducible behavior matters, and preview
-before installing.
+the product and installs track it; there is no GitHub Release to wait for
+and none marked Latest, so unpinned `gh skill install` resolves `main`
+too. Pin a SHA when reproducible behavior matters, and preview before
+installing. The `v0.1.0` tag is frozen historical evidence only (20
+skills, no `swarm`); pin it explicitly only to reproduce that tree.
 
 Choose a host explicitly when useful:
 

@@ -58,7 +58,7 @@ Any Agent Skills host (Codex, Cursor, and others): `npx skills add SVRN-AGNT/Dal
 npx skills add SVRN-AGNT/Dale-OS --skill swarm
 ```
 
-**`main` is the product.** There is no release train to wait for: what merges to `main` is what installs, verified by CI on the merge. Install from `main` with the `npx` command above. One caveat, plainly: `gh skill install` without `--pin` resolves the old `v0.1.0` tag (20 skills, no `swarm`), so for `gh` either pin a current SHA from `main` or use `npx`. Pin a SHA when reproducible behavior matters; otherwise track `main`.
+**`main` is the product.** There is no release train to wait for and no GitHub Release marked Latest: what merges to `main` is what installs, verified by CI on the merge. Both install routes above track `main`, including unpinned `gh skill install`. Pin a SHA when reproducible behavior matters; otherwise track `main`. The `v0.1.0` tag remains only as frozen historical evidence (20 skills, no `swarm`); pin it explicitly only to reproduce that tree.
 
 **If you are an agent:** read [`AGENTS.md`](AGENTS.md). If you already know what is broken, start with `machine/failure-classes.json`. If the work spans multiple failure classes, use `machine/compositions.json`. Do not load the whole repo.
 
@@ -226,7 +226,7 @@ That is not the system failing. That is the system working.
 
 **Current tree: `main`, shipping continuously.** 33 skills (including `swarm`, `evidence-trace`, and `precedent-audit`), the agentic-engineering layer, two Claude Code plugins, the shared CI layer and the Shipping System. Merges land when CI and review pass; there is no version ceremony between a fix and an install.
 
-**Frozen public release evidence: v0.1.0.** That release closed clean-runner validation, privacy scanning, 20/20 skill installability, generated-source parity, four-model provider-backed evaluation, semantic review, and targeted remediation. The historical four-model baseline remains **78/80 semantic passes (97.5%) with 0 critical invariant violations**; it is not rewritten to include post-v0.1 capabilities.
+**Frozen historical evidence: the `v0.1.0` tag.** That tree closed clean-runner validation, privacy scanning, 20/20 skill installability, generated-source parity, four-model provider-backed evaluation, semantic review, and targeted remediation. The historical four-model baseline remains **78/80 semantic passes (97.5%) with 0 critical invariant violations**; it is not rewritten to include post-v0.1 capabilities.
 
 The thirteen post-v0.1 skills have cases, not yet run for the newest skills, in the current tree, but none is claimed as part of the frozen v0.1.0 provider-backed matrix, and the published activation measurement covers the earlier 31-skill tree. It must be rerun against 33 skills before any rate is quoted for the current tree.
 
