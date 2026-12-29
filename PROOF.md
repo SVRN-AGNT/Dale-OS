@@ -22,7 +22,7 @@ Not every rule needs every rung. A rule may never be promoted beyond the evidenc
 
 The current tree is `0.2.0-dev`.
 
-- 32 canonical skills are present, including `swarm`, the post-v0.1 verification and loop skills `reachability-proof`, `loop-closure`, and `false-competence-check`, the autonomy and state skills `risk-kernel`, `verify-before-cite`, and `memory-promotion`, the run and merge skills `completion-contract` and `merge-authority`, `seam-audit`, `shipping-lanes`, and `evidence-trace`. `evidence-trace` was added after every measured run below, so none of those figures covers it.
+- 33 canonical skills are present, including `swarm`, the post-v0.1 verification and loop skills `reachability-proof`, `loop-closure`, and `false-competence-check`, the autonomy and state skills `risk-kernel`, `verify-before-cite`, and `memory-promotion`, the run and merge skills `completion-contract` and `merge-authority`, `seam-audit`, `shipping-lanes`, `evidence-trace`, and `precedent-audit`. `evidence-trace` and `precedent-audit` were added after every measured run below, so none of those figures covers them; the activation measurement was run on the earlier 31-skill tree and must be rerun before any rate is quoted for the 33-skill tree.
 - Every skill is shelved exactly once in the library catalog (`machine/library.json`), and the validator fails on a missing or unknown entry.
 - Every current skill includes an explicit falsification section.
 - Current activation coverage contains one positive route and one confuser per skill, and the same routes run as `claude plugin eval` cases (below).

@@ -28,6 +28,23 @@ Agent count is never the objective. The best swarm is sometimes zero subagents.
 11. Synthesize evidence instead of concatenating agent outputs.
 12. Stop when the completion contract is met, evidence converges, or authority runs out.
 
+## Intention, briefs, ledger, meters
+
+State the intention beneath the literal ask and the falsifiable end state
+before choosing topology; treat the first result as a probe and stop on
+convergence, never pass count. Never dispatch a raw short request as the
+brief: elaborate intention, deliverable, constraints, rubric, proof,
+falsification, cost cap, fences, and stop-if, and route each lane by
+demonstrated capability. Audit precedent before inventing a label or
+semantic model (see `precedent-audit`). Register lanes and directives in
+one ledger with owner, next step, closing evidence, and stale deadline;
+distinguish autonomous (finish, then stop) from perpetual (advance inside
+the fences until stopped), neither expanding authority. For scored or
+capped work, prove one canary unit settles before scaling. Name every cost
+meter and its exhaustion behavior; never fall back silently from a capped
+pool to paid spend. Detail: [references/harness-design.md](references/harness-design.md)
+and [references/operator-gates.md](references/operator-gates.md).
+
 ## Authority boundary
 
 SWARM authorizes orchestration only.

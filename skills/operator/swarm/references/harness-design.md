@@ -194,3 +194,78 @@ Authorization stays analyze-only: the deliverable is the analysis, the sequence,
 - **Then the attack** (`adversarial-synthesis.md`), where this shape earns its cost: the choke-point audit on each new authority, the second-writer topology for the client read model, the fail-open table for legacy-shaped accounts not yet migrated, communication surfaces that resume promising what enforcement no longer guarantees, and the CI reachability of every gate the plan leans on.
 - **Falsification matrix before implementation**, invariance *and* converse per invariant: valid users still working proves nothing about whether forged legacy input still confers authority.
 - Stop: axes named, every reference classified with an owning slice, sequence hazard-justified, matrix written, and the deepen / stop / proceed decision recorded.
+
+## Intention before topology
+
+State why the work was asked for beneath the literal ask, the falsifiable end
+state that makes that concern disappear, and the evidence that proves it.
+Treat the first acceptable result as a probe, never the presumptive best.
+Each pass adds a distinct lens, compares against the end state rather than
+the previous version, and fixes the system when a correction generalizes.
+Stop on convergence, diminishing returns, settled taste, or hard constraints,
+never on pass or agent count.
+
+## Compile the brief, route the model
+
+Never dispatch a raw short request as the brief. The commander elaborates it
+first: intention, end state, objective, context, exact deliverable, standing
+constraints for that work class, rubric, proof required, falsification check,
+the lens this pass adds, continue/stop rule, cost cap, fences, and stop-if.
+A brief that cannot name the routed model and why, the rubric, and the proof
+is elaborated further instead of spawning the lane. Carry already-stated
+negative constraints into the brief; a constraint the owner must repeat was
+a brief failure.
+
+Route each lane by demonstrated capability for that job class, not default,
+habit, or cheapest cost. Design and visual work goes to the strongest
+design-capable model available, with a separate visual check when judged by
+eye; the commander stays commander and integrator when a stronger builder
+lane exists. Verify availability before naming the route. When the best
+model is unreachable, name the fallback, the capability gap, and what stays
+on hold rather than silently downgrading. Promote a weaker lane only through
+repeated clean passes judged by the owner's taste, never one test or a
+rubric score alone. When a new version is worse than the one it replaced,
+keep the better version as baseline and change the route or brief.
+
+Audit precedent before inventing a parameter, label, or semantic model, and
+falsify the brief's own framing. See `precedent-audit`.
+
+## One ledger, explicit state
+
+Register every lane in one durable ledger before claiming it running,
+including work outside the queue. Inventory lanes as work, actors or models
+as who runs it, roles as how, and pools or budgets as what funds it; audit
+the hierarchy whenever a label mixes those kinds. Only permanent lanes get
+always-on tracking, nested under their parent; a temporary lane runs, leaves
+a receipt if material, then drops. Every surface count derives from the
+ledger, and unregistered work renders as unknown, never idle.
+
+Register a directive when it is acknowledged, with owner, next step,
+evidence that closes it, and a stale deadline. Acknowledging is not
+execution. Treat a gate, trigger, or poller as prose until an executor
+actually runs it, and prove the loop end to end with one real item. Push
+state changes and actual artifacts to collaborators directly; local paths
+and hashes are not delivery to someone who cannot reach them. Close work
+autonomously inside the granted fences and escalate only a genuine owner
+decision or a protected boundary. A go-ahead already given is not asked for
+again.
+
+Distinguish autonomous (finish the named objective, then stop and report)
+from perpetual (keep advancing inside the fences until stopped, leads are
+exhausted, or a cap hits, parking owner-only walls and spawning alternates).
+Neither expands authority. Feed a perpetual lane from a novelty queue,
+deduped against completed work, never from rerunning finished units.
+
+## Scored work, cost meters, merge queue
+
+When lanes compete for points, payment, ranking, or a capped settlement,
+prove settlement before scaling: name the payer or scorer, scoring
+event, settlement trigger, cap, and evidence, and prove one canary settles.
+
+Name every cost meter a run draws from (subscription pool, paid balance,
+per-service usage, reviewer quota) and what happens at exhaustion. Never
+assume one meter is inside another, and never fall back silently from a
+capped pool to paid spend. Batch shared-surface changes into one reviewed
+release, run the full test suite before anything goes live, and keep one
+gate every author must pass rather than parallel gates. Operator gate patterns are in [operator-gates.md](operator-gates.md).
+

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Precedent Audit"
+  short_description: "Audit precedent before inventing labels or semantics"

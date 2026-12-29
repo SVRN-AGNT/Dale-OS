@@ -4,7 +4,7 @@ Dale OS treats agentic software engineering as a **systems problem**, not a prom
 
 Individual agents matter, but reliability comes from the harness around them: how work is decomposed, how authority moves, how evidence is carried, how agents hand off, how completion is proved, and how the system recovers when a session or runner dies.
 
-This document captures the advanced operating patterns that emerged from building and running real multi-agent development workflows around ACF Dashboard. The examples are concrete, but the contracts are portable.
+This document captures the advanced operating patterns that emerged from building and running real multi-agent development workflows around a private production dashboard. The examples are concrete, but the contracts are portable.
 
 > **Retired mechanisms.** The worker/PM loop (AUTORUN) and the durable agent mailbox described in §4 to §6 and §9 were retired in the reference system on 16 October 2026. Their lessons stand; the mechanisms do not.
 >
@@ -79,7 +79,7 @@ Every governed fact should have one canonical authority. Alternate routes must b
 
 A second unlabeled route is not redundancy. It is competing authority.
 
-This pattern proved useful in ACF Dashboard's financial data architecture, where a machine-readable registry was used to pin one canonical route for governed accounting facts and force alternatives to declare why they existed.
+This pattern proved useful in a private production dashboard's financial data architecture, where a machine-readable registry was used to pin one canonical route for governed accounting facts and force alternatives to declare why they existed.
 
 ### State-authority graph
 
@@ -142,7 +142,7 @@ A production loop should define:
 
 ### Two-actor completion
 
-One pattern ACF Dashboard used until 16 October 2026 separated the coding worker from the PM/reviewer.
+One pattern a private production dashboard used until 16 October 2026 separated the coding worker from the PM/reviewer.
 
 The worker can implement, test, and submit evidence. It has **no path to COMPLETE**.
 
@@ -294,12 +294,12 @@ For hard agentic work:
 
 ## Source examples
 
-The portable rules above were generalized from real systems in ACF Dashboard. The source repository is private, so the snapshots below (ACFDashboard @ `8b956f5`) are cited for provenance and are not publicly readable. The mailbox and AUTORUN documents are retired:
+The portable rules above were generalized from real systems in a private production dashboard. The source repository is private; its snapshots are cited for provenance only and are not publicly readable, so no links are given. The mailbox and AUTORUN documents are retired.
 
-- [Adaptive SWARM meta-orchestrator and harness compiler](https://github.com/SVRN-AGNT/ACFDashboard/blob/8b956f58050e58d8a8631f08c50789be2f45df4a/.claude/skills/swarm/SKILL.md)
-- [Harness design contract](https://github.com/SVRN-AGNT/ACFDashboard/blob/8b956f58050e58d8a8631f08c50789be2f45df4a/.claude/skills/swarm/references/harness-design.md)
-- [Durable agent mailbox protocol](https://github.com/SVRN-AGNT/ACFDashboard/blob/8b956f58050e58d8a8631f08c50789be2f45df4a/docs/AGENT_MAILBOX_PROTOCOL.md)
-- [Event-driven autonomous worker / PM loop](https://github.com/SVRN-AGNT/ACFDashboard/blob/8b956f58050e58d8a8631f08c50789be2f45df4a/docs/AUTORUN_ORCHESTRATOR_PROTOCOL.md)
-- [Graph engineering architecture audit](https://github.com/SVRN-AGNT/ACFDashboard/blob/8b956f58050e58d8a8631f08c50789be2f45df4a/docs/audits/GRAPH_ENGINEERING_ARCHITECTURE_AUDIT_v1.md)
+- [Adaptive SWARM meta-orchestrator and harness compiler](https://github.com/SVRN-AGNT/the private source repo/blob/8b956f58050e58d8a8631f08c50789be2f45df4a/.claude/skills/swarm/SKILL.md)
+- [Harness design contract](https://github.com/SVRN-AGNT/the private source repo/blob/8b956f58050e58d8a8631f08c50789be2f45df4a/.claude/skills/swarm/references/harness-design.md)
+- [Durable agent mailbox protocol](https://github.com/SVRN-AGNT/the private source repo/blob/8b956f58050e58d8a8631f08c50789be2f45df4a/docs/AGENT_MAILBOX_PROTOCOL.md)
+- [Event-driven autonomous worker / PM loop](https://github.com/SVRN-AGNT/the private source repo/blob/8b956f58050e58d8a8631f08c50789be2f45df4a/docs/AUTORUN_ORCHESTRATOR_PROTOCOL.md)
+- [Graph engineering architecture audit](https://github.com/SVRN-AGNT/the private source repo/blob/8b956f58050e58d8a8631f08c50789be2f45df4a/docs/audits/GRAPH_ENGINEERING_ARCHITECTURE_AUDIT_v1.md)
 
 These are examples, not runtime requirements. Dale OS should preserve the contracts even when the host, model family, CI system, or orchestration primitives change.

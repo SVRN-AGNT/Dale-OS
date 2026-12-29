@@ -49,6 +49,7 @@
 - skills/operator/seam-audit/SKILL.md
 - skills/operator/shipping-lanes/SKILL.md
 - skills/operator/evidence-trace/SKILL.md
+- skills/operator/precedent-audit/SKILL.md
 
 ## Financial Truth
 - skills/financial-truth/money-trail/SKILL.md
@@ -83,6 +84,7 @@
 - docs/TESTING.md — validation contract
 - docs/MODEL_EVAL_PROTOCOL.md — cross-runtime model evidence contract
 - docs/PUBLIC_RELEASE_READINESS.md — fail-closed public release contract
+- docs/RELEASE_PREP_0.2.0.md — 0.2.0 preparation gates; not a release
 
 ## Adapters
 - adapters/eve/ — Eve-native distribution
