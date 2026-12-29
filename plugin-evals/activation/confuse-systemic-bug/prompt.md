@@ -6,4 +6,4 @@ max_turns: 4
 allowed_tools: [Skill]
 ---
 
-Change this button label from Save to Done.
+Make this headline punchier. It is a taste call, nothing is broken.

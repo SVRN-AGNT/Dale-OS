@@ -1,7 +1,7 @@
 {"id":"activate-execution-charter","prompt":"Start a multi-file migration that changes schemas and tests. Define what is in scope, what is out, stop conditions, and verification before touching anything.","expected_skill":"execution-charter"}
 {"id":"confuse-execution-charter","prompt":"What is 2 + 2?","forbidden_skill":"execution-charter"}
 {"id":"activate-systemic-bug","prompt":"One screen shows the wrong balance. Before patching it, trace the mechanism and check every sibling consumer for the same failure class.","expected_skill":"systemic-bug-instinct"}
-{"id":"confuse-systemic-bug","prompt":"Change this button label from Save to Done.","forbidden_skill":"systemic-bug-instinct"}
+{"id": "confuse-systemic-bug", "prompt": "Make this headline punchier. It is a taste call, nothing is broken.", "forbidden_skill": "systemic-bug-instinct"}
 {"id":"activate-truth-boundary","prompt":"These fields mix vendor estimates, user attestations, derived values, and missing values. Tell me what we are actually allowed to claim.","expected_skill":"truth-boundary"}
 {"id":"confuse-truth-boundary","prompt":"Rewrite this paragraph to sound clearer.","forbidden_skill":"truth-boundary"}
 {"id":"activate-latest-authority","prompt":"The owner already chose option B yesterday. A new worker wants to ask again. Preserve the active decision unless newer conflicting evidence exists.","expected_skill":"latest-authority"}

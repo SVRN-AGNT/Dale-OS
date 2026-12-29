@@ -15,7 +15,7 @@ Most invented parameters are not wrong in the abstract. They are wrong because t
 
 1. **Name the invention.** State exactly what new parameter, label, role, category, or semantic distinction you are about to introduce, and what decision it will drive.
 2. **Audit the same case.** Find how the system already handles this case and its nearest neighbors. Read the existing labels, states, and edge-case handling before designing yours. Search for the concept, not only the word.
-3. **Separate the claims.** Distinguish roles that look alike but assert different things (owner versus counterparty, source versus destination, observed versus inferred). Each needs its own evidence; one label must not carry two claims.
+3. **Separate the claims.** Distinguish roles that look alike but assert different things (placed versus paid versus shipped, observed versus inferred). Each needs its own evidence; one label must not carry two claims.
 4. **Falsify the brief.** Attack the framing you were given. If the brief assumes a distinction the precedent does not support, say so with the precedent cited, before building on it.
 5. **Stay inside the system.** If existing methodology already labels the case correctly, use it unchanged. If it is genuinely insufficient, flag the exact gap to the owner with the smallest proposed extension, instead of inventing a parallel methodology.
 6. **Record the mapping.** When a new term survives the audit, document how it maps to precedent terms and where it deliberately differs, so the next agent does not re-invent it.
