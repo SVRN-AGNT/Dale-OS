@@ -12,7 +12,7 @@ claude plugin install dale-os-operator@dale-os
 claude plugin install dale-os-financial-truth@dale-os
 ```
 
-Inside a session, `/plugin install dale-os-operator --marketplace SVRN-AGNT/Dale-OS` does both steps at once (Claude Code 2.1.275 or later). Skills load namespaced, for example `dale-os-operator:systemic-bug-instinct`. For reproducible behavior, pin with `claude plugin marketplace add SVRN-AGNT/Dale-OS@<TAG>`, using a tag that already contains `.claude-plugin/marketplace.json`.
+Inside a session, `/plugin install dale-os-operator --marketplace SVRN-AGNT/Dale-OS` does both steps at once (Claude Code 2.1.275 or later). Skills load namespaced, for example `dale-os-operator:systemic-bug-instinct`. For reproducible behavior, pin with `claude plugin marketplace add SVRN-AGNT/Dale-OS@<SHA>` to a commit on `main`.
 
 To try a family from a checkout without installing it, load its directory directly. Each family folder carries its own `.claude-plugin/plugin.json` for this:
 
@@ -66,10 +66,12 @@ npx skills add SVRN-AGNT/Dale-OS --skill swarm
 gh skill install SVRN-AGNT/Dale-OS execution-charter
 ```
 
-`swarm` is the recommended first install for multi-agent work. Note the
-version honesty rule: the published `v0.1.0` release predates `swarm` and
-the rest of the post-v0.1 catalog, so `gh skill install` without `--pin` gets v0.1.0 (no `swarm`); use the `npx` command above or pin a SHA to get the `0.2.0-dev` tree. Pin a tag or SHA when reproducible behavior matters, and
-preview before installing.
+`swarm` is the recommended first install for multi-agent work. `main` is
+the product and installs track it; there is no release to wait for. One
+caveat: `gh skill install` without `--pin` resolves the old `v0.1.0` tag,
+which predates `swarm`, so use the `npx` command above or pin a current
+SHA from `main`. Pin a SHA when reproducible behavior matters, and preview
+before installing.
 
 Choose a host explicitly when useful:
 
@@ -100,14 +102,14 @@ while IFS= read -r skill; do
 done < /tmp/dale-skill-names
 ```
 
-The v0.1.0 release candidate exercised this pattern against its then-current 20-skill catalog. A future release must re-run installation proof against the catalog it ships. For production agents, prefer the smallest set that matches the workflow so activation remains legible.
+Installation proof must be re-run against the catalog on `main` whenever it changes materially. For production agents, prefer the smallest set that matches the workflow so activation remains legible.
 
 ## Pin consequential workflows
 
-For reproducible agent behavior, pin a release tag or commit SHA:
+For reproducible agent behavior, pin a commit SHA from `main`:
 
 ```bash
-gh skill install SVRN-AGNT/Dale-OS systemic-bug-instinct --pin <TAG_OR_SHA>
+gh skill install SVRN-AGNT/Dale-OS systemic-bug-instinct --pin <SHA>
 ```
 
 Then inspect updates before accepting them:
@@ -144,7 +146,7 @@ Install canonical directories under `skills/`. Host adapters are distributions o
 
 ## Maintainer validation
 
-Before a public skill release, validate both Dale OS invariants and the host ecosystem contract:
+Before merging to `main`, validate both Dale OS invariants and the host ecosystem contract:
 
 ```bash
 python scripts/verify.py   # builds the generated adapters first
@@ -152,4 +154,4 @@ python scripts/dale.py doctor
 gh skill publish --dry-run
 ```
 
-`gh skill` is a versioned external interface. The release candidate was verified with GitHub CLI 2.93.0; revalidate installation behavior when changing the supported CLI baseline.
+`gh skill` is a versioned external interface. Install behavior was verified with GitHub CLI 2.93.0; revalidate installation behavior when changing the supported CLI baseline.
