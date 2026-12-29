@@ -1,11 +1,15 @@
 # Dale OS
 
+[![validate](https://github.com/SVRN-AGNT/Dale-OS/actions/workflows/validate.yml/badge.svg)](https://github.com/SVRN-AGNT/Dale-OS/actions/workflows/validate.yml)
+[![CodeQL](https://github.com/SVRN-AGNT/Dale-OS/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/SVRN-AGNT/Dale-OS/security/code-scanning)
+[![skills](https://img.shields.io/badge/skills-33-orange.svg)](docs/SKILL_CATALOG.md)
+[![shipping](https://img.shields.io/badge/shipping-main_is_the_product-orange.svg)](CHANGELOG.md)
+[![last commit](https://img.shields.io/github/last-commit/SVRN-AGNT/Dale-OS)](https://github.com/SVRN-AGNT/Dale-OS/commits/main)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+
 **Stop your agents from sounding right when they are wrong.**
 
 Skills, deterministic checks, and evals for AI agents doing consequential software and financial work — where a confident wrong answer costs more than no answer.
-
-[![validate](https://github.com/SVRN-AGNT/Dale-OS/actions/workflows/validate.yml/badge.svg)](https://github.com/SVRN-AGNT/Dale-OS/actions/workflows/validate.yml)
-[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
 Every rule here was earned by a real failure: an agent fixed a symptom instead of the cause, reopened a decision already made, called a PR "shipped" before it landed, or produced a clean-looking number from dirty records. The sanitized incidents are in [`cases/`](cases/) — read one and you will recognize your own agent.
 
