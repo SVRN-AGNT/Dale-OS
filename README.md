@@ -49,6 +49,14 @@ In Claude Code (two plugins, so you load only the half you need):
 
 Any Agent Skills host (Codex, Cursor, and others): `npx skills add SVRN-AGNT/Dale-OS`, or one skill at a time with `gh skill install SVRN-AGNT/Dale-OS <skill>`. Pinning and preview-before-install are in [INSTALL.md](INSTALL.md).
 
+**Start with one skill.** For multi-agent work, install only `swarm`, preview it first, and load the rest of the catalog only when a failure class calls for it:
+
+```bash
+npx skills add SVRN-AGNT/Dale-OS --skill swarm
+```
+
+The published release is `v0.1.0` (20 skills, no `swarm`). The current tree is `0.2.0-dev` (33 skills, including `swarm`). Plainly: `gh skill install SVRN-AGNT/Dale-OS swarm` without `--pin` gets v0.1.0, not this tree; use the `npx` command above or `gh skill install SVRN-AGNT/Dale-OS swarm --pin <SHA>`. Release preparation and its open gates are in [`docs/RELEASE_PREP_0.2.0.md`](docs/RELEASE_PREP_0.2.0.md).
+
 **If you are an agent:** read [`AGENTS.md`](AGENTS.md). If you already know what is broken, start with `machine/failure-classes.json`. If the work spans multiple failure classes, use `machine/compositions.json`. Do not load the whole repo.
 
 **Read next:** [The Shipping System](shipping/README.md) · [Harness map](docs/HARNESS_MAP.md) · [Advanced agentic engineering](docs/AGENTIC_ENGINEERING.md) · [Try to break it](CHALLENGE.md) · [Read the proof](PROOF.md) · [Browse the library](docs/LIBRARY.md) · [Skill catalog](docs/SKILL_CATALOG.md)
@@ -126,6 +134,7 @@ For coding agents and agentic software work:
 - `seam-audit` — each side can be right while the system is wrong; audit the join.
 - `shipping-lanes` — risk picks the lane; the lane picks the judge and the lander.
 - `evidence-trace` — a trail is as strong as its weakest link; grade the claim, not the case.
+- `precedent-audit` — precedent before invention; a new label is a claim the system gets to vote on.
 
 ### Advanced agentic engineering
 
@@ -212,11 +221,11 @@ That is not the system failing. That is the system working.
 
 ## Status
 
-**Current tree: 0.2.0-dev.** Since v0.1.0 it adds twelve skills (32 in all, including `swarm`), the agentic-engineering layer, two Claude Code plugins, the shared CI layer and the Shipping System.
+**Current tree: 0.2.0-dev.** Since v0.1.0 it adds thirteen skills (33 in all, including `swarm`, `evidence-trace`, and `precedent-audit`), the agentic-engineering layer, two Claude Code plugins, the shared CI layer and the Shipping System. No 0.2.0 release is published yet; see [`docs/RELEASE_PREP_0.2.0.md`](docs/RELEASE_PREP_0.2.0.md) for the gates that remain.
 
 **Frozen public release evidence: v0.1.0.** That release closed clean-runner validation, privacy scanning, 20/20 skill installability, generated-source parity, four-model provider-backed evaluation, semantic review, and targeted remediation. The historical four-model baseline remains **78/80 semantic passes (97.5%) with 0 critical invariant violations**; it is not rewritten to include post-v0.1 capabilities.
 
-The twelve post-v0.1 skills have their own activation and behavioral cases in the current tree (`evidence-trace` was added after the last measured runs), but none is claimed as part of the frozen v0.1.0 provider-backed matrix.
+The thirteen post-v0.1 skills have cases, not yet run for the newest skills, in the current tree, but none is claimed as part of the frozen v0.1.0 provider-backed matrix, and the published activation measurement covers the earlier 31-skill tree. It must be rerun against 33 skills before any rate is quoted for a 0.2.0 release.
 
 See [`PROOF.md`](PROOF.md), [`docs/reports/CROSS_MODEL_VERIFICATION_2026-08-07.md`](docs/reports/CROSS_MODEL_VERIFICATION_2026-08-07.md), and [`docs/PUBLIC_RELEASE_READINESS.md`](docs/PUBLIC_RELEASE_READINESS.md).
 
@@ -224,4 +233,4 @@ See [`PROOF.md`](PROOF.md), [`docs/reports/CROSS_MODEL_VERIFICATION_2026-08-07.m
 
 Dale OS is partly what happens when one messy human tries to run a small institution out of one skull. Dale is a solopreneur juggling finance, software, product, research, QA, and the organizational chaos between them while trying to build financial software with institutional-style discipline. The brain is useful; the queue is not. Dale OS externalizes the operating rules so AI can absorb more of that complexity **without amplifying the chaos**.
 
-Designed and curated by Dale Powell from real human-agent operating experience while building ACF Dashboard and related systems. The public package is intentionally generalized: ACF-specific scoring logic, personal financial data and proprietary product internals do not belong here.
+Designed and curated by Dale Powell from real human-agent operating experience building consequential software and financial systems. The public package is intentionally generalized: product-specific scoring logic, personal financial data and proprietary internals do not belong here.

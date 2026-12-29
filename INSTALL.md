@@ -28,7 +28,7 @@ claude --plugin-dir skills/operator
 claude plugin eval . --eval-dir plugin-evals --tag activation --ablation none --runs 3
 ```
 
-Each run is a real model session on your own credential. A full pass is 64 cases. `PROOF.md` records the last measured rates and what they do and do not show.
+Each run is a real model session on your own credential. A full pass is two cases per skill. `PROOF.md` records the last measured rates and what they do and do not show.
 
 To measure what the skills change, run the behavioral cases. Each one runs twice, with both families loaded and with no plugin, and a judge model grades the answer:
 
@@ -62,8 +62,14 @@ Preview is the default trust posture. Skills can contain instructions and execut
 ## Install one skill
 
 ```bash
+npx skills add SVRN-AGNT/Dale-OS --skill swarm
 gh skill install SVRN-AGNT/Dale-OS execution-charter
 ```
+
+`swarm` is the recommended first install for multi-agent work. Note the
+version honesty rule: the published `v0.1.0` release predates `swarm` and
+the rest of the post-v0.1 catalog, so `gh skill install` without `--pin` gets v0.1.0 (no `swarm`); use the `npx` command above or pin a SHA to get the `0.2.0-dev` tree. Pin a tag or SHA when reproducible behavior matters, and
+preview before installing.
 
 Choose a host explicitly when useful:
 
