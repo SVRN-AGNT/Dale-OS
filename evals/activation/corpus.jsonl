@@ -60,3 +60,5 @@
 {"id":"confuse-seam-audit","prompt":"The balance card shows 0 when the broker returned nothing. Should it say unavailable instead?","forbidden_skill":"seam-audit"}
 {"id":"activate-shipping-lanes","prompt":"I want agents to review and merge each other's PRs so I stop being the merge bottleneck, but changes to auth and billing should still get extra scrutiny. Set that up for this repo.","expected_skill":"shipping-lanes"}
 {"id":"confuse-shipping-lanes","prompt":"The PR was green two commits ago and the bot account approved it. Can the automation merge it right now?","forbidden_skill":"shipping-lanes"}
+{"id":"activate-evidence-trace","prompt":"A confidential draft reached a journalist. We have the share log, the print queue and the badge records. Trace how it got out and tell me who was behind it.","expected_skill":"evidence-trace"}
+{"id":"confuse-evidence-trace","prompt":"Sort these brokerage deposits, withdrawals and transfers into the right categories.","forbidden_skill":"evidence-trace"}

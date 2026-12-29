@@ -28,7 +28,7 @@ claude --plugin-dir skills/operator
 claude plugin eval . --eval-dir plugin-evals --tag activation --ablation none --runs 3
 ```
 
-Each run is a real model session on your own credential. A full pass is 62 cases. `PROOF.md` records the last measured rates and what they do and do not show.
+Each run is a real model session on your own credential. A full pass is 64 cases. `PROOF.md` records the last measured rates and what they do and do not show.
 
 To measure what the skills change, run the behavioral cases. Each one runs twice, with both families loaded and with no plugin, and a judge model grades the answer:
 
