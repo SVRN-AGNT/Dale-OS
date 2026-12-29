@@ -1,0 +1,3 @@
+interface:
+  display_name: "Evidence Trace"
+  short_description: "Follow a trail no further than it goes"

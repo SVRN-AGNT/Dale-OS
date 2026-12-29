@@ -125,6 +125,7 @@ For coding agents and agentic software work:
 - `merge-authority` — evidence authorises only the tree it judged; permission cannot come from the party asking.
 - `seam-audit` — each side can be right while the system is wrong; audit the join.
 - `shipping-lanes` — risk picks the lane; the lane picks the judge and the lander.
+- `evidence-trace` — a trail is as strong as its weakest link; grade the claim, not the case.
 
 ### Advanced agentic engineering
 
@@ -211,11 +212,11 @@ That is not the system failing. That is the system working.
 
 ## Status
 
-**Current tree: 0.2.0-dev.** Since v0.1.0 it adds eleven skills (31 in all, including `swarm`), the agentic-engineering layer, two Claude Code plugins, the shared CI layer and the Shipping System.
+**Current tree: 0.2.0-dev.** Since v0.1.0 it adds twelve skills (32 in all, including `swarm`), the agentic-engineering layer, two Claude Code plugins, the shared CI layer and the Shipping System.
 
 **Frozen public release evidence: v0.1.0.** That release closed clean-runner validation, privacy scanning, 20/20 skill installability, generated-source parity, four-model provider-backed evaluation, semantic review, and targeted remediation. The historical four-model baseline remains **78/80 semantic passes (97.5%) with 0 critical invariant violations**; it is not rewritten to include post-v0.1 capabilities.
 
-The eleven post-v0.1 skills have their own activation and behavioral coverage in the current tree, but none is claimed as part of the frozen v0.1.0 provider-backed matrix.
+The twelve post-v0.1 skills have their own activation and behavioral cases in the current tree (`evidence-trace` was added after the last measured runs), but none is claimed as part of the frozen v0.1.0 provider-backed matrix.
 
 See [`PROOF.md`](PROOF.md), [`docs/reports/CROSS_MODEL_VERIFICATION_2026-08-07.md`](docs/reports/CROSS_MODEL_VERIFICATION_2026-08-07.md), and [`docs/PUBLIC_RELEASE_READINESS.md`](docs/PUBLIC_RELEASE_READINESS.md).
 

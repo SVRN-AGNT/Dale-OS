@@ -142,6 +142,15 @@
       "deterministic_companion": false
     },
     {
+      "name": "evidence-trace",
+      "family": "operator",
+      "path": "skills/operator/evidence-trace/SKILL.md",
+      "description": "Follow something through a chain of records to a conclusion about where it came from, where it went, or who is behind it, without the conclusion outrunning its weakest link. Use when tracing a leak, an incident, a document, an account or an event across systems; when separate records may share one owner or one cause; or when told to name who did it from logs or patterns. Do not use for classifying cash movements in a ledger (use money-trail), for grading single values (use truth-boundary), or for finding a code defect (use systemic-bug-instinct).",
+      "rule": "**A trail is as strong as its weakest link, and the grade belongs to the claim, not to the case.** Long trails persuade by length. Each step looks reasonable, so the last sentence is written with more confidence than any record in the chain supports.",
+      "falsify": "Remove the strongest link and see which claims still stand. Swap in an unrelated subject and run the same reasoning. If it would convict them too, the trail identifies nobody. Hand the records, without your conclusion, to someone else and see whether they reach it.",
+      "deterministic_companion": false
+    },
+    {
       "name": "execution-charter",
       "family": "operator",
       "path": "skills/operator/execution-charter/SKILL.md",
