@@ -363,6 +363,26 @@ export function interpretResult(stdout, { headSha = '' } = {}) {
 }
 
 /**
+ * Why the CLI exited without a result, in one short line: the `result` text of
+ * its JSON output (where an expired token or a usage limit is reported), else
+ * the end of stderr. It is logged and posted publicly, so it is redacted and
+ * capped. Pure.
+ */
+export function failureDetail(run, secrets = []) {
+  if (!run) return '';
+  if (run.error) return redactSecrets(run.error.message, secrets).slice(0, 300);
+  let detail = '';
+  try {
+    const out = JSON.parse(String(run.stdout || '').trim().split('\n').filter(Boolean).pop() || '');
+    if (out && typeof out === 'object') {
+      detail = [out.subtype, typeof out.result === 'string' ? out.result : ''].filter(Boolean).join(': ');
+    }
+  } catch { /* not JSON; fall back to stderr */ }
+  if (!detail) detail = String(run.stderr || '').trim().split('\n').slice(-3).join(' ');
+  return redactSecrets(detail.replace(/\s+/g, ' ').trim(), secrets).slice(0, 300);
+}
+
+/**
  * The one credential the reviewer may use: the Claude subscription token. Any
  * API credential is removed from the child environment, so the CLI cannot
  * fall back to per-token billing. No token is no attempt.
@@ -425,6 +445,8 @@ function main() {
     });
     if (!run.error && run.status === 0) break;
     console.log(`reviewer exited without a result on the ${attempt.label} (${run.error ? run.error.message : `status ${run.status}`}); a usage limit lands here`);
+    const detail = failureDetail(run, [env.CLAUDE_CODE_OAUTH_TOKEN]);
+    if (detail) console.log(`reviewer said: ${detail}`);
   }
   if (!run) run = { error: new Error('no CLAUDE_CODE_OAUTH_TOKEN') };
   // A non-zero exit is never an approval, whatever the output says.
@@ -433,6 +455,8 @@ function main() {
     : interpretResult(run.stdout, { headSha });
   if (run.error || run.status !== 0) {
     result.summary += `\n\n_reviewer exit: ${run.error ? run.error.message : `status ${run.status}`}_`;
+    const detail = failureDetail(run, [env.CLAUDE_CODE_OAUTH_TOKEN]);
+    if (detail) result.summary += `\n\nReviewer output: \`${detail.replace(/`/g, "'")}\``;
   }
   if (used) result.summary += '\n\n_Billed to: the Claude subscription (the cost line above is notional)_';
   else result.summary += '\n\n_No subscription token: no review ran and nothing was billed._';
