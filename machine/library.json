@@ -106,6 +106,12 @@
               "name": "verify-before-cite",
               "path": "skills/operator/verify-before-cite/SKILL.md",
               "tagline": "Memory is a lead, not a fact."
+            },
+            {
+              "call": "E1.4",
+              "name": "evidence-trace",
+              "path": "skills/operator/evidence-trace/SKILL.md",
+              "tagline": "A trail is as strong as its weakest link."
             }
           ]
         },
