@@ -23,6 +23,7 @@ Decisiveness, speed, cleanup, diligence, and confidence each have a counterfeit.
 | Generosity | A PR with hidden unrelated diffs | Diff from the merge base. Every hunk traces to scope-in; incidental fixes get their own commit and a line in the report. |
 | Confidence | False verification | Verify in the environment class where the code runs. Compare suite results against a clean tree. Count deliverables explicitly; search your own diff for placeholders. |
 | Completeness | One instance fixed, pattern not hunted | Search every surface that reads the same data or renders the same pattern before declaring done. |
+| Review | The change was checked, not the surface it landed on | Read the whole finished surface, unchanged parts included, beside an accepted example that meets the current standard. Try the states it can be in: empty, longest real value, narrowest width, second visit. Name each difference as meant or a fault. Report faults outside scope; do not fix them in this change. |
 | Progress | Fixing the wrong link in the chain | Trace the whole pipeline first. When a feature yields nothing, check the wiring before the producer. |
 | Finished | A code fix presented as data repair | Corrected code does not repair rows it already wrote. Data repair is a separate, dry-run-first, owner-gated path. |
 | Defensiveness | Safety relief keyed to a label | Key relief to the degraded condition itself and test the success-with-degraded-inputs path. |

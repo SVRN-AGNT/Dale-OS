@@ -13,7 +13,7 @@ A verifier is a fresh agent. For each material finding, give it:
 
 Do not give the verifier the discoverer's persuasive narrative, ranking, confidence score, or desired outcome unless that context is itself evidence. Prefer fresh wording of the claim over the discoverer's wording.
 
-Ask for a typed verdict: `refuted | survived | survived-with-correction | inconclusive`, plus the evidence and, where corrected, the corrected claim and severity. Default to `refuted` under uncertainty.
+Ask for a typed verdict: `refuted | survived | survived-with-correction | inconclusive`, plus the evidence and, where corrected, the corrected claim and severity. Default to `inconclusive` under uncertainty. Withhold consequential use, but do not classify an unsupported proposition as disproven. A `refuted` verdict requires affirmative disconfirming evidence; `survived-with-correction` binds only the corrected proposition, never the original. Re-verify the exact corrected claim, scope, and severity before clearance.
 
 When a finding can fail in more than one way, use *distinct lenses* (correctness, security, performance, does-it-reproduce, does-it-matter-to-the-objective) rather than N identical refuters. Diversity catches what redundancy cannot.
 

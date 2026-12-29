@@ -114,6 +114,8 @@ Start broad enough to expose the main uncertainty, then:
 - kill dependents when a premise is falsified;
 - stop when additional agents no longer change the decision.
 
+Give each worker its own share of the granted budget. Read what the run has actually spent before each further dispatch, a follow-up to an existing worker included, and while a long worker runs. Dispatch only if what is left covers it; at the budget, stop and report. If the host shows no spend, say so and cap dispatches and worker length instead.
+
 Retry mechanical failures. Do not rerun a wrong reasoning lane identically; change the evidence, role, model tier, or falsification frame.
 
 ## Worker contract

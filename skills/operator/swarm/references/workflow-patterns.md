@@ -71,7 +71,7 @@ Use when the main risk is a shared assumption, authority leak, unsafe default, o
 
 - Give the red team the proposed synthesis or system, not the discovery narrative.
 - Use distinct lenses when the proposal can fail in more than one way: correctness, security, performance, reproducibility, does-it-address-the-objective.
-- Ask for a concrete counterexample or missing edge; default to "refuted" when uncertain.
+- Ask for a concrete counterexample or missing edge; default to "inconclusive" when uncertain.
 - Require evidence for each claimed break.
 
 Goes wrong when the red team's brief is the proposal's own argument, or a refutation is overruled by majority rather than evidence.
