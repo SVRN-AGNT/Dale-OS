@@ -4,6 +4,11 @@ Newest first. One line per change. Detail lives in the linked docs, cases, and `
 
 ## 0.2.0-dev — on `main`, shipping continuously
 
+### 2026-12-30 — front door: answer first, provenance second, positioning last
+
+- README reordered: numbers table, one-command check, install table, what it catches, open questions, how it was made — positioning below the evidence. No claim changed.
+- Added `OPEN_QUESTIONS.md`: undecided claims named with what would decide them.
+
 ### 2026-12-29 — main is the product
 
 **Shipping**
