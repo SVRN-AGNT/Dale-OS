@@ -9,21 +9,33 @@
 
 **Stop your agents from sounding right when they are wrong.**
 
-Skills, deterministic checks, and evals for AI agents doing consequential software and financial work — where a confident wrong answer costs more than no answer.
+This repository is 33 skills, deterministic checks, and evals for AI agents doing consequential software and financial work — where a confident wrong answer costs more than no answer. It is not a framework and not a prompt pack. It is a control plane you bolt onto the agent you already use: small skills that teach judgment, deterministic tools that refuse to guess, and evals that try to break both before real work does.
 
-Every rule here was earned by a real failure: an agent fixed a symptom instead of the cause, reopened a decision already made, called a PR "shipped" before it landed, or produced a clean-looking number from dirty records. The sanitized incidents are in [`cases/`](cases/) — read one and you will recognize your own agent.
+`main` is the product. What merges to `main` is what installs, verified by CI on the merge; there is no release train and no GitHub Release marked Latest. Pin a SHA when reproducible behavior matters. The `v0.1.0` tag remains only as frozen historical evidence.
 
-**Agents:** start at [`AGENTS.md`](AGENTS.md), route by failure class in `machine/failure-classes.json`, and load one skill, not the repo. Humans: install below.
+**Agents:** start at [`AGENTS.md`](AGENTS.md), route by failure class in `machine/failure-classes.json`, and load one skill, not the repo. Humans: the numbers first, then install below.
 
-This is not a framework and not a prompt pack. It is a control plane you bolt onto the agent you already use: small skills that teach judgment, deterministic tools that refuse to guess, and evals that try to break both before real work does. Start with one skill. Add another only when a failure class shows up in your work.
+## The numbers
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/basis-proof-dark.svg">
-  <img alt="Bought 12 shares at $10, sold 20 at $20. Reading the missing basis as zero reports a $280 gain. Dale OS basis-proof proves 12 shares, leaves 8 unsupported, and returns null with the status UNRESOLVED." src="docs/assets/basis-proof-light.svg" width="800">
-</picture>
+| Claim | Number | Where it comes from |
+|---|---|---|
+| Skills in the current tree | 33 — 21 operator, 12 financial-truth | [`docs/SKILL_CATALOG.md`](docs/SKILL_CATALOG.md) |
+| Held-out prompts, with vs without the plugins | 18 of 21 pass with, 7 of 21 without; the expected skill fired in 12 of 21 | [`PROOF.md`](PROOF.md) |
+| Second-vendor review disagreement | Codex rated something P1 on 43 of 103 PRs a first reviewer had already passed | [second-vendor record](docs/reports/SECOND_VENDOR_RECORD_2026-10-25.md) |
+| Frozen `v0.1.0` baseline | 78/80 semantic passes (97.5%), 0 critical invariant violations, four models | [`PROOF.md`](PROOF.md) |
+| License | Apache-2.0 | [`LICENSE`](LICENSE) |
 
-<details>
-<summary>Run it yourself</summary>
+What these numbers don't show: the 43 PRs show that two reviewers disagree, not that every flag was a real bug; the held-out prompts were written by the same author; the frozen baseline measured the `v0.1.0` tree, not the 13 skills added since. Every measured claim names the tree it measured. Method, limits, and the questions still open are in [`PROOF.md`](PROOF.md) and [`OPEN_QUESTIONS.md`](OPEN_QUESTIONS.md).
+
+## Check it yourself
+
+One command, from a checkout:
+
+```bash
+python scripts/verify.py   # builds the generated adapters, then validates
+```
+
+Or watch a deterministic tool refuse to guess. Bought 12 shares at $10, sold 20 at $20 — reading the missing basis as zero reports a $280 gain:
 
 ```bash
 echo '{"method":"FIFO","events":[
@@ -34,7 +46,24 @@ echo '{"method":"FIFO","events":[
 
 The disposal comes back `UNVERIFIED_OVERSOLD` with `"realized_gain": null`, and the run is `UNRESOLVED`. Python 3 only, no dependencies.
 
-</details>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/basis-proof-dark.svg">
+  <img alt="Bought 12 shares at $10, sold 20 at $20. Reading the missing basis as zero reports a $280 gain. Dale OS basis-proof proves 12 shares, leaves 8 unsupported, and returns null with the status UNRESOLVED." src="docs/assets/basis-proof-light.svg" width="800">
+</picture>
+
+## Install
+
+Start with one skill. Add another only when a failure class shows up in your work.
+
+| Route | Command | Loads |
+|---|---|---|
+| One skill, any Agent Skills host | `npx skills add SVRN-AGNT/Dale-OS --skill swarm` | `swarm` only — preview it first |
+| Claude Code, operator half | `/plugin install dale-os-operator --marketplace SVRN-AGNT/Dale-OS` | 21 operator skills |
+| Claude Code, financial half | `/plugin install dale-os-financial-truth --marketplace SVRN-AGNT/Dale-OS` | 12 financial-truth skills |
+| Any Agent Skills host (Codex, Cursor, others) | `npx skills add SVRN-AGNT/Dale-OS` | Whole catalog |
+| One skill via `gh` | `gh skill install SVRN-AGNT/Dale-OS <skill>` | One named skill |
+
+All routes track `main`, including unpinned installs. Pinning and preview-before-install are in [INSTALL.md](INSTALL.md).
 
 ## What it catches
 
@@ -45,28 +74,15 @@ The disposal comes back `UNVERIFIED_OVERSOLD` with `"realized_gain": null`, and 
 | One reviewer passes a PR with real problems | A second model from another vendor reviews authority work before merge | Codex rated something P1 on 43 of 103 PRs, on a head Claude's reviewer had already passed ([record](docs/reports/SECOND_VENDOR_RECORD_2026-10-25.md)) |
 | Deposits get counted as investment return | `performance-truth` withholds the return when flow timing is missing | Incident: [`cases/funding-is-not-performance.md`](cases/funding-is-not-performance.md); eval: `performance-funding` in [`evals/behavioral/`](evals/behavioral/) |
 
-What these numbers don't show yet: the 43 PRs show that the two reviewers disagree, not that every flag was a real bug, and the held-out prompts were written by the same author. Method and limits are in [`PROOF.md`](PROOF.md).
+## Open questions
 
-## Install
+The claims above are the ones that survived checking. The ones that have not been settled are named, not buried: [`OPEN_QUESTIONS.md`](OPEN_QUESTIONS.md) lists what is undecided, what would decide it, and which numbers should not be quoted until it is. Corrections by issue are welcome — a falsified claim gets fixed or removed, and the changelog says which.
 
-In Claude Code (two plugins, so you load only the half you need):
+## How it was made
 
-```text
-/plugin install dale-os-operator --marketplace SVRN-AGNT/Dale-OS
-/plugin install dale-os-financial-truth --marketplace SVRN-AGNT/Dale-OS
-```
+Every rule here was earned by a real failure: an agent fixed a symptom instead of the cause, reopened a decision already made, called a PR "shipped" before it landed, or produced a clean-looking number from dirty records. The sanitized incidents are in [`cases/`](cases/) — read one and you will recognize your own agent. Each skill traces to the failure class that paid for it; routing by failure class lives in `machine/failure-classes.json`.
 
-Any Agent Skills host (Codex, Cursor, and others): `npx skills add SVRN-AGNT/Dale-OS`, or one skill at a time with `gh skill install SVRN-AGNT/Dale-OS <skill>`. Pinning and preview-before-install are in [INSTALL.md](INSTALL.md).
-
-**Start with one skill.** For multi-agent work, install only `swarm`, preview it first, and load the rest of the catalog only when a failure class calls for it:
-
-```bash
-npx skills add SVRN-AGNT/Dale-OS --skill swarm
-```
-
-**`main` is the product.** There is no release train to wait for and no GitHub Release marked Latest: what merges to `main` is what installs, verified by CI on the merge. Both install routes above track `main`, including unpinned `gh skill install`. Pin a SHA when reproducible behavior matters; otherwise track `main`. The `v0.1.0` tag remains only as frozen historical evidence (20 skills, no `swarm`); pin it explicitly only to reproduce that tree.
-
-**If you are an agent:** read [`AGENTS.md`](AGENTS.md). If you already know what is broken, start with `machine/failure-classes.json`. If the work spans multiple failure classes, use `machine/compositions.json`. Do not load the whole repo.
+**One source. Many adapters.** The canonical skill lives in `skills/**/SKILL.md`. Platform adapters are generated from that source. Never hand-maintain a second copy of a rule just because a different agent framework wants a different filesystem shape.
 
 **Read next:** [The Shipping System](shipping/README.md) · [Harness map](docs/HARNESS_MAP.md) · [Advanced agentic engineering](docs/AGENTIC_ENGINEERING.md) · [Try to break it](CHALLENGE.md) · [Read the proof](PROOF.md) · [Browse the library](docs/LIBRARY.md) · [Skill catalog](docs/SKILL_CATALOG.md)
 
@@ -89,11 +105,7 @@ This repository is the canonical source. Skills are modules inside the operating
 
 ## The Shipping System
 
-**`main` is the product. What merges is what installs; there is no release train.**
-
-This repo ships the modern way: verified changes land on `main`, CI proves the exact tree, and installs track `main` (pin a SHA only when reproducible behavior matters). No release ceremony, no Latest tag to go stale, no waiting for a version bump to get a fix. The old `v0.1.0` tag stays only as frozen historical evidence.
-
-[`shipping/`](shipping/README.md) is the lane system behind it: risk picks the lane from the paths a change touches (docs, ordinary, truth, or held), and the lane decides who judges it and how it lands. This repo runs the lean lane: deterministic CI and `scripts/verify.py` gate every merge, and a second-vendor review judges authority work, not every change. Repositories with heavier risk run the full lane set. Access grants and any widening of an agent's authority still stay with a person.
+[`shipping/`](shipping/README.md) is the lane system behind `main` being the product: risk picks the lane from the paths a change touches (docs, ordinary, truth, or held), and the lane decides who judges it and how it lands. This repo runs the lean lane: deterministic CI and `scripts/verify.py` gate every merge, and a second-vendor review judges authority work, not every change. Repositories with heavier risk run the full lane set. Access grants and any widening of an agent's authority still stay with a person.
 
 - [Operating model](shipping/README.md): roles, lanes, the 16 rules that make it hold, and what stays human.
 - [Before and after](shipping/FLOW.md): every stage, measured against the pipeline it replaced.
@@ -117,7 +129,14 @@ From a checkout:
 python scripts/verify.py
 # add Node 24 / Eve adapter verification:
 python scripts/verify.py --with-eve
+python scripts/dale.py catalog
+python scripts/dale.py resolve symptom-patch --json
+python scripts/dale.py compositions --json
+python scripts/dale.py challenge
+python scripts/dale.py doctor
 ```
+
+The repo ships a machine-readable receipt contract in [`RECEIPTS.md`](RECEIPTS.md) and `schemas/receipt.schema.json`, so agent handoffs can preserve claims, unknowns, mutations and verification instead of forwarding confidence without evidence.
 
 ## Two systems, one philosophy
 
@@ -170,25 +189,13 @@ For money, ledgers, portfolio analytics and financial models:
 - `model-sanity` — a plausible model is not automatically a valid model.
 - `close-the-books` — do not publish analytics whose required books are not ready.
 
-## Five-minute proof
-
-```bash
-python scripts/verify.py   # run first: builds the generated adapters, then validates
-python scripts/dale.py catalog
-python scripts/dale.py resolve symptom-patch --json
-python scripts/dale.py compositions --json
-python scripts/dale.py challenge
-python scripts/dale.py doctor
-```
-
-The repo ships a machine-readable receipt contract in [`RECEIPTS.md`](RECEIPTS.md) and `schemas/receipt.schema.json`, so agent handoffs can preserve claims, unknowns, mutations and verification instead of forwarding confidence without evidence.
-
 ## Repository map
 
 ```text
 Dale-OS/
 ├── README.md                # human entry point
 ├── AGENTS.md                # machine-first entry point
+├── OPEN_QUESTIONS.md        # undecided claims and what would decide them
 ├── INSTALL.md               # preview/install/update paths
 ├── PRINCIPLES.md            # operating floor
 ├── ARCHITECTURE.md          # dependency and authority model
@@ -210,12 +217,6 @@ Dale-OS/
 ```
 
 For detailed navigation, see [`llms.txt`](llms.txt) or [`AGENTS.md`](AGENTS.md).
-
-## Source rule
-
-**One source. Many adapters.**
-
-The canonical skill lives in `skills/**/SKILL.md`. Platform adapters are generated from that source. Never hand-maintain a second copy of a rule just because a different agent framework wants a different filesystem shape.
 
 ## Financial safety rule
 
