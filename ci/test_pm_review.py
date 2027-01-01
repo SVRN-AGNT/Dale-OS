@@ -85,7 +85,7 @@ check("nothing that can run in a fallback job runs after the Claude step",
 check("Codex is read-only with sudo dropped", "permission-profile: ':read-only'" in code and "safety-strategy: drop-sudo" in code)
 check("Codex is the last step of the review job", review.rstrip().split("- name:")[-1].lstrip().startswith("PM ruling"))
 check("review job can only read", not re.search(r":\s*write", review))
-check("every PM job stays on GitHub-hosted runners (Codex P1s on #42 and wallet-alpha-lab #168)",
+check("every PM job stays on GitHub-hosted runners (Codex P1s on #42 and in another repository)",
       re.findall(r"runs-on:\s*(.+)", code) == ["ubuntu-latest"] * 3 and "inputs.runner" not in code)
 check("caller checkout is pinned to the default branch", "ref: ${{ github.event.repository.default_branch }}" in code)
 self_caller = (HERE.parent / ".github" / "workflows" / "pm-review.yml").read_text()
@@ -841,6 +841,12 @@ check("a CLEAR that lists a blocking defect is sealed CORRECT",
       == f"PM fallback CORRECT #12 {HEAD}")
 check("a CLEAR with nothing verified is no ruling, sealed NONE", judge(ruling(verified=[])).get("seal") == f"PM fallback NONE #12 {HEAD}")
 check("no answer is no ruling, sealed NONE", judge("").get("seal") == f"PM fallback NONE #12 {HEAD}" and judge("").get("ruling") == "")
+
+# Every shared workflow takes its shared code from its own commit, never a caller's ref (4270141 and ci-hygiene).
+for name in ("ci-pm-review.yml", "ci-agent-review.yml", "ci-merge-lane.yml", "ci-hygiene.yml"):
+    text = (HERE.parent / ".github" / "workflows" / name).read_text()
+    check(f"{name} checks out shared code only at job.workflow_sha",
+          "ref: ${{ job.workflow_sha }}" in text and "ref: ${{ inputs.ref }}" not in text)
 
 if errors:
     print("PM REVIEW TEST FAILED")

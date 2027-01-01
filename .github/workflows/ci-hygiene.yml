@@ -3,17 +3,20 @@
 #
 #   hygiene:
 #     uses: <owner>/Dale-OS/.github/workflows/ci-hygiene.yml@<sha>
-#     with:
-#       ref: <sha>   # the same sha, so the checker matches the workflow
+#
+# The checker is taken from this workflow's own commit (job.workflow_sha), so it
+# always matches the workflow. `ref` is deprecated: if passed, it must equal that
+# commit or the job fails closed.
 name: ci-hygiene
 
 on:
   workflow_call:
     inputs:
       ref:
-        description: Dale-OS ref to take the checker from; pin it to the same sha as `uses:`
+        description: "Deprecated: omit. If passed, it must equal the sha `uses:` resolved to, or the job fails"
         type: string
-        required: true
+        required: false
+        default: ''
       strict:
         type: boolean
         default: false
@@ -34,10 +37,28 @@ jobs:
         with:
           path: caller
           persist-credentials: false
+      - name: Pin the checker to this workflow's own commit
+        shell: bash
+        env:
+          WORKFLOW_REPOSITORY: ${{ job.workflow_repository }}
+          WORKFLOW_SHA: ${{ job.workflow_sha }}
+          DEPRECATED_REF: ${{ inputs.ref }}
+        run: |
+          # Take the checker from the exact commit the caller's `uses:` resolved
+          # to, never from a caller-supplied ref. Fail closed if GitHub does not
+          # name that commit, or if a legacy `ref` disagrees with it.
+          if ! [[ $WORKFLOW_SHA =~ ^[0-9a-f]{40}$ ]] || [ -z "$WORKFLOW_REPOSITORY" ]; then
+            echo "::error::job.workflow_sha/repository unavailable; refusing to check out the checker at an unpinned ref"
+            exit 1
+          fi
+          if [ -n "$DEPRECATED_REF" ] && [ "$DEPRECATED_REF" != "$WORKFLOW_SHA" ]; then
+            echo "::error::inputs.ref ($DEPRECATED_REF) != this workflow's commit ($WORKFLOW_SHA); remove the deprecated ref input and pin uses: to a full sha"
+            exit 1
+          fi
       - uses: actions/checkout@v4
         with:
-          repository: SVRN-AGNT/Dale-OS
-          ref: ${{ inputs.ref }}
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
           path: shared
           persist-credentials: false
       - run: python3 shared/ci/ci_hygiene.py caller ${{ inputs.strict && '--strict' || '' }}

@@ -138,7 +138,7 @@ test('the run cap counts every non-skipped run and fails closed on re-runs', () 
   assert.equal(capReached({ runs, self: { ...self, run_attempt: 2 }, cap: 100, now }), true);
 });
 
-test('the review job stays on GitHub-hosted runners (Codex P1 on wallet-alpha-lab #168)', () => {
+test('the review job stays on GitHub-hosted runners (a Codex P1 in another repository)', () => {
   const wf = readFileSync(new URL('../../.github/workflows/ci-agent-review.yml', import.meta.url), 'utf8')
     .replace(/^\s*#.*$/gm, '');
   assert.deepEqual([...wf.matchAll(/runs-on:\s*(.+)/g)].map((m) => m[1].trim()), ['ubuntu-latest']);

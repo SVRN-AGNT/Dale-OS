@@ -24,9 +24,7 @@ jobs:
   # ...your existing jobs, e.g. `test`...
 
   hygiene:
-    uses: SVRN-AGNT/Dale-OS/.github/workflows/ci-hygiene.yml@<sha>
-    with:
-      ref: <sha>          # the same sha, so the checker matches the workflow
+    uses: SVRN-AGNT/Dale-OS/.github/workflows/ci-hygiene.yml@<sha>   # the checker comes from this same sha
 
   alert:
     needs: [test]
