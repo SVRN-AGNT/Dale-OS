@@ -3,7 +3,7 @@
 These are synthetic, domain-neutral regression cases for the existing SWARM,
 truth-boundary, risk-kernel, reachability-proof, completion-contract,
 merge-authority and money-trail patterns. No private project evidence, account
-data, credentials or competition strategy is part of this corpus.
+data or credentials are part of this corpus.
 
 Run `node evals/harness/contract.test.mjs`. The functions in contract.mjs are
 offline experimental evaluators, not operational skills or action gates.

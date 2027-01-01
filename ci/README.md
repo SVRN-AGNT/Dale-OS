@@ -43,8 +43,9 @@ they run privileged (secrets, write token) on `issue_comment`,
 would be untrusted-code execution and could poison the default-branch cache.
 Their old `ref` input is deprecated: still accepted so existing callers run,
 but it must equal `job.workflow_sha` or the job fails closed; new callers omit
-it. `ci-hygiene.yml` still takes the same sha as its `ref` input, so the
-workflow and the checker it runs always come from the same commit.
+it. `ci-hygiene.yml` takes its checker from `job.workflow_sha` the same way,
+with the same deprecated `ref` rule, so the workflow and the checker it runs
+always come from the same commit.
 
 ## Runners
 

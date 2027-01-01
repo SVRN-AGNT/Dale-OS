@@ -129,7 +129,7 @@ jobs:
   review:
     name: PM review
     # No runner input: this job's output becomes the ruling the merge gate reads, and with provider api it holds
-    # openai_api_key, so it stays GitHub-hosted (Codex P1s on #42 and wallet-alpha-lab #168).
+    # openai_api_key, so it stays GitHub-hosted (Codex P1s on #42 and in another repository).
     runs-on: ubuntu-latest
     timeout-minutes: 40
     permissions:
